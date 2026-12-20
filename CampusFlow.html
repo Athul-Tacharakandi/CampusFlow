@@ -1,0 +1,3998 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusFlow — Student Expenditure & Task Planner</title><style>:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: rgba(79, 70, 229, 0.1);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.12);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --border: #263244;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-soft: rgba(99, 102, 241, 0.16);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 16px 20px 48px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  position: sticky;
+  top: 10px;
+  z-index: 30;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), #06b6d4);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.03em;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Tabs */
+.tab-nav {
+  display: flex;
+  gap: 6px;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.nav-badge {
+  background: var(--danger);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.nav-badge.neutral {
+  background: var(--primary);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.data-menu-wrap {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 215px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  padding: 6px;
+  z-index: 50;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: var(--surface-2);
+}
+
+.dropdown-item.danger {
+  color: var(--danger);
+}
+
+.dropdown-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 4px 0;
+}
+
+/* Global timer pill */
+.global-timer-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 360px;
+  margin: 0 auto 14px;
+  padding: 8px 14px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  color: var(--text);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+/* Tab Panels */
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Alerts */
+.alerts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.alert-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.alert-banner.danger {
+  background: var(--danger-soft);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--danger);
+}
+
+.alert-banner.warning {
+  background: var(--warning-soft);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #b45309;
+}
+
+[data-theme="dark"] .alert-banner.warning {
+  color: var(--warning);
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.delta-up { color: var(--danger); font-weight: 700; }
+.delta-down { color: var(--success); font-weight: 700; }
+.delta-neutral { color: var(--text-muted); font-weight: 600; }
+
+/* Split Layout */
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-header.wrap {
+  flex-wrap: wrap;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.card-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sub-section {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.sub-section h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Forms & Inputs */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.form-row {
+  display: grid;
+  gap: 10px;
+}
+
+.two-col { grid-template-columns: 1.3fr 1fr; }
+.three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.four-col { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.five-col { display: grid; gap: 8px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+textarea {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+}
+
+textarea:focus {
+  border-color: var(--primary);
+}
+
+/* NL Smart Bar & Briefing */
+.nl-bar-card {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.nl-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nl-input {
+  flex: 1;
+  font-size: 13.5px;
+}
+
+.briefing-card {
+  margin-bottom: 18px;
+  border-left: 4px solid var(--primary);
+}
+
+.briefing-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.briefing-step {
+  padding: 9px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.weekly-summary-banner {
+  margin-top: 12px;
+  padding: 9px 12px;
+  background: var(--primary-soft);
+  border-radius: 9px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+/* Timeline & Auto Schedule */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+}
+
+.timeline-item.is-class {
+  border-left-color: #06b6d4;
+}
+
+.timeline-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--text-muted);
+  min-width: 92px;
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.cal-dow {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-bottom: 4px;
+}
+
+.cal-cell {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 8px;
+  min-height: 48px;
+  padding: 4px 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+}
+
+.cal-cell.empty {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+.cal-cell.has-spend {
+  background: var(--primary-soft);
+}
+
+.cal-cell.is-today {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.cal-day-num {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cal-day-amt {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Receipt Preview & Splits */
+.receipt-preview {
+  max-height: 160px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  object-fit: contain;
+}
+
+.split-balances-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.compact-list {
+  max-height: 280px;
+}
+
+/* Exam Countdown Strip */
+.exam-strip {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.exam-card {
+  flex: 1 1 220px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--danger);
+  border-radius: 11px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+}
+
+/* Subtasks */
+.subtasks-box {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.subtask-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.subtask-item.done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.subtask-add-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+/* Gamification */
+.gamification-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.game-badge {
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12px;
+}
+
+.game-badge.earned {
+  background: var(--success-soft);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.game-badge.locked {
+  opacity: 0.58;
+}
+
+@media print {
+  .no-print, .topbar, .toast-container, .global-timer-pill {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input, select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+}
+
+.compact-input, .compact-select {
+  padding: 6px 9px;
+  font-size: 12.5px;
+}
+
+.num-input {
+  width: 105px;
+  font-variant-numeric: tabular-nums;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.form-actions.right {
+  justify-content: flex-end;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+}
+
+.btn-sm { padding: 6px 10px; font-size: 12px; }
+.btn-xs { padding: 4px 8px; font-size: 11.5px; }
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+
+/* Segmented control */
+.segmented {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.pill-accent {
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--primary);
+}
+
+/* Expense & Task Lists */
+.item-list, .task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.list-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.row-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.list-row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.amount-text {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.row-action-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.row-action-btn:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.row-action-btn.delete:hover {
+  color: var(--danger);
+}
+
+/* Charts */
+.chart-box {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* Category comparison bars */
+.category-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cat-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cat-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  gap: 8px;
+}
+
+.cat-bar-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.cat-bar-nums {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Insights */
+.insights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.insight-item {
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-left-width: 4px;
+}
+
+.insight-item.warn { border-left-color: var(--danger); }
+.insight-item.tip { border-left-color: var(--primary); }
+.insight-item.good { border-left-color: var(--success); }
+
+.insight-title {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.insight-body {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.insight-action {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Tasks */
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  border-left: 4px solid var(--primary);
+}
+
+.task-card.tier-critical { border-left-color: var(--danger); }
+.task-card.tier-high { border-left-color: var(--warning); }
+.task-card.tier-medium { border-left-color: var(--primary); }
+.task-card.tier-low { border-left-color: var(--success); }
+.task-card.is-done { opacity: 0.62; border-left-color: var(--success); }
+
+.task-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.task-check-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.task-checkbox {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.task-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.task-card.is-done .task-title {
+  text-decoration: line-through;
+}
+
+.task-badges {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.badge-critical { background: var(--danger-soft); color: var(--danger); }
+.badge-high { background: var(--warning-soft); color: #b45309; }
+[data-theme="dark"] .badge-high { color: var(--warning); }
+.badge-medium { background: var(--primary-soft); color: var(--primary); }
+.badge-low { background: var(--success-soft); color: var(--success); }
+.badge-course { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
+
+.task-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.task-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Timer */
+.timer-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.timer-ring-wrap {
+  position: relative;
+  width: 176px;
+  height: 176px;
+}
+
+.timer-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-ring-bg {
+  fill: none;
+  stroke: var(--surface-2);
+  stroke-width: 10;
+}
+
+.timer-ring-fg {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 490;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.4s linear, stroke 0.2s ease;
+}
+
+.timer-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-digits {
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.timer-phase {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.timer-stats-row {
+  display: flex;
+  gap: 20px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.workload-advice {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding: 9px 11px;
+  background: var(--surface-2);
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+
+/* Budgets & Goals */
+.overall-cap-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.budget-caps-list, .goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.budget-cap-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.budget-cap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.goal-card {
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.goal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.goal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 26px 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+}
+
+.toast {
+  background: var(--text);
+  color: var(--surface);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Responsive */
+@media (max-width: 1020px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 10px 12px 36px;
+  }
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .two-col, .three-col {
+    grid-template-columns: 1fr;
+  }
+  .topbar {
+    position: static;
+  }
+  .tab-nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+</style></head><body><div class="app-shell"><header class="topbar">
+<div class="brand"><div class="brand-logo">CF</div><div><h1 class="brand-title">CampusFlow</h1><p class="brand-subtitle">Student Budget, Reports &amp; Smart Task Planner</p></div></div>
+<nav class="tab-nav" role="tablist" aria-label="Main sections">
+<button class="tab-btn active" data-tab="expenditure" role="tab" aria-selected="true">Expenditure &amp; Reports <span id="budget-alert-badge" class="nav-badge hidden"></span></button>
+<button class="tab-btn" data-tab="tasks" role="tab" aria-selected="false">Tasks &amp; Focus <span id="tasks-due-badge" class="nav-badge neutral hidden"></span></button>
+<button class="tab-btn" data-tab="goals" role="tab" aria-selected="false">Budgets &amp; Goals</button>
+</nav>
+<div class="topbar-actions"><select id="currency-select" class="compact-select" title="Currency"><option value="INR">₹ INR</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option></select>
+<button id="theme-toggle" class="icon-btn" title="Toggle theme">☾</button>
+<div class="data-menu-wrap"><button id="data-menu-btn" class="btn btn-ghost btn-sm">Data ▾</button>
+<div id="data-menu" class="dropdown-menu hidden">
+<button id="export-json-btn" class="dropdown-item">Export Backup (JSON)</button>
+<label class="dropdown-item file-label">Import Backup (JSON)<input id="import-json-input" type="file" accept=".json,application/json" hidden></label>
+<button id="load-demo-btn" class="dropdown-item">Load Sample Student Data</button>
+<button id="clear-data-btn" class="dropdown-item danger">Start Fresh (Clear All)</button>
+</div></div></div></header>
+<div id="global-timer-pill" class="global-timer-pill hidden"><span id="global-timer-text"></span><button id="global-timer-jump" class="btn btn-xs btn-ghost">Open Timer</button></div><main class="main-content"><section id="tab-expenditure" class="tab-panel active" role="tabpanel">
+<div id="spending-alerts-container"></div><div id="expense-kpis" class="kpi-grid"></div>
+<div class="split-layout"><div class="col-stack">
+<div class="card"><div class="card-header"><h2 id="expense-form-title">Log Expense</h2><button id="expense-cancel-edit" class="btn btn-xs btn-ghost hidden">Cancel Edit</button></div>
+<form id="expense-form" class="form-grid"><input id="expense-id" type="hidden">
+<div class="form-row two-col"><div class="field"><label for="expense-title">Description</label><input id="expense-title" placeholder="e.g., Campus mess lunch, Metro card" required maxlength="90"></div>
+<div class="field"><label for="expense-amount">Amount (<span class="currency-symbol">₹</span>)</label><input id="expense-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div>
+<div class="form-row three-col"><div class="field"><label for="expense-category">Category</label><select id="expense-category"></select></div>
+<div class="field"><label for="expense-date">Date</label><input id="expense-date" type="date" required></div>
+<div class="field"><label for="expense-note">Note (optional)</label><input id="expense-note" placeholder="UPI, cash, UPI..." maxlength="100"></div></div>
+<div class="form-actions"><label class="checkbox-inline"><input id="expense-essential" type="checkbox" checked> Essential spend</label><button id="expense-submit-btn" class="btn btn-primary" type="submit">+ Add Expense</button></div></form></div>
+<div class="card"><div class="card-header wrap"><h2>Expense History</h2><div class="filter-bar">
+<input id="expense-search" class="compact-input" type="search" placeholder="Search..."><select id="expense-filter-cat" class="compact-select"><option value="all">All Categories</option></select>
+<select id="expense-filter-range" class="compact-select"><option value="this-week">This Week</option><option value="this-month" selected>This Month</option><option value="last-30">Last 30 Days</option><option value="all">All Time</option></select></div></div>
+<div id="expense-list" class="scroll-list"></div></div></div>
+<div class="col-stack"><div class="card"><div class="card-header wrap"><div><h2>Spending Reports &amp; Comparison</h2><p id="report-period-subtitle" class="card-subtitle"></p></div>
+<div class="segmented"><button class="seg-btn active" data-report-mode="weekly">Weekly Report</button><button class="seg-btn" data-report-mode="monthly">Monthly Report</button></div></div>
+<div id="comparison-chart-box" class="chart-box"></div><div class="sub-section"><h3>Where Are You Spending More?</h3><div id="category-comparison-list"></div></div></div>
+<div class="card"><div class="card-header"><h2>6-Week Spending Trend</h2><span id="trend-pill" class="badge badge-course"></span></div><div id="trend-chart-box" class="chart-box"></div></div>
+<div class="card"><div class="card-header"><h2>Smart Spending Coach</h2><span class="badge badge-course">Actionable Tips</span></div><div id="spending-insights-list"></div></div>
+</div></div></section><section id="tab-tasks" class="tab-panel" role="tabpanel">
+        <div class="kpi-grid" id="task-kpis"></div>
+
+        <!-- Exam Countdown Strip -->
+        <div id="exam-countdown-strip" class="exam-strip hidden"></div>
+
+        <div class="split-layout">
+          <!-- Left Column: Task Form + Prioritized Tasks + Subtasks -->
+          <div class="col-stack">
+            <div class="card no-print">
+              <div class="card-header">
+                <h2 id="task-form-title">Add Task / Assignment / Exam</h2>
+                <button id="task-cancel-edit" class="btn btn-xs btn-ghost hidden">Cancel Edit</button>
+              </div>
+              <form id="task-form" class="form-grid">
+                <input type="hidden" id="task-id" />
+                <div class="form-row two-col">
+                  <div class="field">
+                    <label for="task-title">Task Name</label>
+                    <input id="task-title" type="text" placeholder="e.g., OS Lab Report, Linear Algebra Midterm" required maxlength="90" />
+                  </div>
+                  <div class="field">
+                    <label for="task-course">Course / Tag</label>
+                    <input id="task-course" type="text" placeholder="e.g., CS301, MATH204" maxlength="24" />
+                  </div>
+                </div>
+                <div class="form-row three-col">
+                  <div class="field">
+                    <label for="task-deadline">Deadline</label>
+                    <input id="task-deadline" type="datetime-local" required />
+                  </div>
+                  <div class="field">
+                    <label for="task-hours">Est. Workload (hrs)</label>
+                    <input id="task-hours" type="number" step="0.5" min="0.5" max="100" value="2" required />
+                  </div>
+                  <div class="field">
+                    <label for="task-complexity">Difficulty</label>
+                    <select id="task-complexity">
+                      <option value="light">Light (Routine)</option>
+                      <option value="medium" selected>Medium (Focused)</option>
+                      <option value="heavy">Heavy (Deep Work)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row three-col">
+                  <div class="field">
+                    <label for="task-depends">Depends On (Prerequisite)</label>
+                    <select id="task-depends">
+                      <option value="">None</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="task-recurrence">Recurrence</label>
+                    <select id="task-recurrence">
+                      <option value="none">One-time</option>
+                      <option value="daily">Daily</option>
+                      <option value="weekly">Weekly</option>
+                      <option value="biweekly">Biweekly</option>
+                    </select>
+                  </div>
+                  <div class="field" style="justify-content:end">
+                    <label class="checkbox-inline" style="padding:8px 0">
+                      <input id="task-is-exam" type="checkbox" />
+                      <span>Exam / Quiz Countdown</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <input id="task-notes" type="text" class="compact-input flex-1" placeholder="Notes or chapters to cover" maxlength="120" />
+                  <button type="submit" class="btn btn-primary" id="task-submit-btn">+ Add Task</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header wrap">
+                <div>
+                  <h2>Prioritized Tasks &amp; Subtasks</h2>
+                  <p class="card-subtitle">Weighted by deadline, workload pressure &amp; dependencies</p>
+                </div>
+                <div class="filter-bar">
+                  <button id="reschedule-overdue-btn" class="btn btn-xs btn-ghost" title="Shift overdue unfinished deadlines forward">Reschedule Overdue</button>
+                  <select id="task-sort" class="compact-select">
+                    <option value="smart">Smart Priority</option>
+                    <option value="deadline">Earliest Deadline</option>
+                    <option value="workload">Heaviest Workload</option>
+                    <option value="quick">Quick Wins First</option>
+                  </select>
+                  <select id="task-filter-status" class="compact-select">
+                    <option value="active">Active</option>
+                    <option value="all">All</option>
+                    <option value="done">Completed</option>
+                  </select>
+                </div>
+              </div>
+              <div id="task-list" class="task-list"></div>
+            </div>
+          </div>
+
+          <!-- Right Column: Auto Daily Study Schedule + Timer + 7-Day Forecast -->
+          <div class="col-stack">
+            <div class="card timer-card">
+              <div class="card-header wrap">
+                <div>
+                  <h2>Study Focus Timer</h2>
+                  <p class="card-subtitle" id="timer-linked-task">Pick a task to track focus minutes</p>
+                </div>
+                <div class="segmented" role="group">
+                  <button class="seg-btn active" data-timer-mode="focus">Focus 25m</button>
+                  <button class="seg-btn" data-timer-mode="short">Break 5m</button>
+                  <button class="seg-btn" data-timer-mode="long">Long 15m</button>
+                </div>
+              </div>
+              <div class="timer-body">
+                <div class="timer-ring-wrap">
+                  <svg class="timer-ring" viewBox="0 0 180 180">
+                    <circle class="timer-ring-bg" cx="90" cy="90" r="78"></circle>
+                    <circle id="timer-ring-progress" class="timer-ring-fg" cx="90" cy="90" r="78"></circle>
+                  </svg>
+                  <div class="timer-center">
+                    <div id="timer-display" class="timer-digits">25:00</div>
+                    <div id="timer-phase-label" class="timer-phase">Focus Session</div>
+                  </div>
+                </div>
+                <div class="timer-controls">
+                  <button id="timer-start-btn" class="btn btn-primary">Start</button>
+                  <button id="timer-reset-btn" class="btn btn-ghost">Reset</button>
+                  <button id="timer-complete-btn" class="btn btn-ghost">Log Session</button>
+                </div>
+                <div class="timer-stats-row">
+                  <span>Today's focus: <strong id="today-focus-mins">0 mins</strong></span>
+                  <span>Sessions: <strong id="today-focus-sessions">0</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>7-Day Workload &amp; Crunch Forecast</h2>
+              </div>
+              <div id="workload-chart-box" class="chart-box"></div>
+              <div id="workload-advice" class="workload-advice"></div>
+            </div>
+          </div>
+        </div>
+      </section><section id="tab-goals" class="tab-panel" role="tabpanel"><div class="split-layout">
+<div class="card"><div class="card-header"><div><h2>Monthly Budget Caps &amp; Alerts</h2><p class="card-subtitle">Set limits per category to trigger early warnings at 80% &amp; 100%</p></div></div>
+<div class="form-actions"><label for="overall-budget-input">Monthly Cap:</label><input id="overall-budget-input" type="number" min="0" class="compact-input num-input"><button id="save-budgets-btn" class="btn btn-primary">Save Caps</button></div>
+<div id="budget-caps-list"></div></div>
+<div class="col-stack"><div class="card"><div class="card-header"><h2>Add Savings Goal</h2></div>
+<form id="goal-form" class="form-grid"><div class="field"><label for="goal-title">Goal Name</label><input id="goal-title" placeholder="e.g., Semester Textbooks" required></div>
+<div class="form-row two-col"><div class="field"><label for="goal-target">Target (<span class="currency-symbol">₹</span>)</label><input id="goal-target" type="number" min="1" required></div>
+<div class="field"><label for="goal-saved">Already Saved</label><input id="goal-saved" type="number" min="0" value="0" required></div></div>
+<div class="field"><label for="goal-date">Target Date</label><input id="goal-date" type="date" required></div>
+<div class="form-actions right"><button class="btn btn-primary" type="submit">+ Create Goal</button></div></form></div>
+<div class="card"><div class="card-header"><h2>Your Savings Goals</h2></div><div id="goals-list"></div></div></div></div></section></main></div><div id="toast-container" class="toast-container" aria-live="polite"></div><script>(function (global) {
+  "use strict";
+
+  var LEGACY_KEY = "campusflow_v1";
+  var PROFILES_KEY = "campusflow_profiles_v2";
+  var PROFILE_PREFIX = "campusflow_profile_v2_";
+
+  var DEFAULT_CATEGORIES = [
+    { id: "food", label: "Food & Dining", color: "#f97316", defaultCap: 3500 },
+    { id: "coffee", label: "Coffee & Snacks", color: "#eab308", defaultCap: 1200 },
+    { id: "textbooks", label: "Textbooks & Supplies", color: "#3b82f6", defaultCap: 1800 },
+    { id: "transport", label: "Transport & Commute", color: "#06b6d4", defaultCap: 1200 },
+    { id: "subscriptions", label: "Apps & Subscriptions", color: "#8b5cf6", defaultCap: 800 },
+    { id: "entertainment", label: "Social & Entertainment", color: "#ec4899", defaultCap: 1500 },
+    { id: "housing", label: "Hostel / Rent & Bills", color: "#14b8a6", defaultCap: 4500 },
+    { id: "other", label: "Other", color: "#64748b", defaultCap: 1000 }
+  ];
+
+  var INCOME_SOURCES = [
+    { id: "allowance", label: "Family Allowance", color: "#10b981" },
+    { id: "scholarship", label: "Scholarship / Grant", color: "#3b82f6" },
+    { id: "internship", label: "Internship Stipend", color: "#8b5cf6" },
+    { id: "part-time", label: "Part-Time / Tutoring", color: "#06b6d4" },
+    { id: "other", label: "Other Income", color: "#64748b" }
+  ];
+
+  var CURRENCIES = {
+    INR: { symbol: "\u20B9", code: "INR", locale: "en-IN" },
+    USD: { symbol: "$", code: "USD", locale: "en-US" },
+    EUR: { symbol: "\u20AC", code: "EUR", locale: "de-DE" },
+    GBP: { symbol: "\u00A3", code: "GBP", locale: "en-GB" }
+  };
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function toISODate(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function toDateTimeLocal(d) {
+    return toISODate(d) + "T" + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+
+  function parseLocalDate(str) {
+    var parts = String(str).split("-");
+    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0, 0);
+  }
+
+  function addDays(date, days) {
+    var copy = new Date(date.getTime());
+    copy.setDate(copy.getDate() + days);
+    return copy;
+  }
+
+  function startOfWeekMonday(date) {
+    var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    var day = d.getDay();
+    var diff = day === 0 ? -6 : 1 - day;
+    d.setDate(d.getDate() + diff);
+    return d;
+  }
+
+  function startOfMonth(date) {
+    return new Date(date.getFullYear(), date.getMonth(), 1);
+  }
+
+  function endOfMonth(date) {
+    return new Date(date.getFullYear(), date.getMonth() + 1, 0, 23, 59, 59, 999);
+  }
+
+  function uid(prefix) {
+    return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+  }
+
+  function getAllCategories(state) {
+    var custom = (state && Array.isArray(state.customCategories)) ? state.customCategories : [];
+    return DEFAULT_CATEGORIES.concat(custom);
+  }
+
+  function getCategory(id, state) {
+    var all = getAllCategories(state);
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].id === id) return all[i];
+    }
+    return DEFAULT_CATEGORIES[DEFAULT_CATEGORIES.length - 1];
+  }
+
+  function getIncomeSource(id) {
+    for (var i = 0; i < INCOME_SOURCES.length; i++) {
+      if (INCOME_SOURCES[i].id === id) return INCOME_SOURCES[i];
+    }
+    return INCOME_SOURCES[INCOME_SOURCES.length - 1];
+  }
+
+  function formatMoney(amount, currencyCode) {
+    var cur = CURRENCIES[currencyCode] || CURRENCIES.INR;
+    var num = Number(amount) || 0;
+    var sign = num < 0 ? "-" : "";
+    var abs = Math.abs(num);
+    return sign + cur.symbol + abs.toLocaleString(cur.locale, {
+      minimumFractionDigits: abs % 1 === 0 ? 0 : 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function buildDefaultBudgets() {
+    var caps = {};
+    DEFAULT_CATEGORIES.forEach(function (c) {
+      caps[c.id] = c.defaultCap;
+    });
+    return {
+      overallMonthly: 12000,
+      categories: caps
+    };
+  }
+
+  function createEmptyState() {
+    return {
+      settings: {
+        currency: "INR",
+        theme: "light",
+        notificationsEnabled: false,
+        studyStartHour: 8,
+        studyEndHour: 22
+      },
+      customCategories: [],
+      expenses: [],
+      income: [],
+      recurring: [],
+      splits: [],
+      tasks: [],
+      budgets: buildDefaultBudgets(),
+      goals: [],
+      timetable: [],
+      attendance: [],
+      grades: [],
+      semesterEvents: [],
+      notes: [],
+      gamification: {
+        xp: 0,
+        streakDays: 0,
+        lastActiveDate: toISODate(new Date()),
+        challengesClaimed: []
+      },
+      focusLog: {
+        date: toISODate(new Date()),
+        minutes: 0,
+        sessions: 0
+      }
+    };
+  }
+
+  function createDemoState() {
+    var now = new Date();
+    var todayIso = toISODate(now);
+    var thisMon = startOfWeekMonday(now);
+    var dayOffsetFromMon = Math.max(0, Math.min(6, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - thisMon) / 86400000)));
+
+    function weekDay(weeksAgo, dow) {
+      var target = addDays(thisMon, -weeksAgo * 7 + Math.min(dow, weeksAgo === 0 ? dayOffsetFromMon : 6));
+      return toISODate(target);
+    }
+
+    function deadlineIn(daysFromNow, hour) {
+      var d = addDays(now, daysFromNow);
+      d.setHours(hour || 18, 0, 0, 0);
+      return toDateTimeLocal(d);
+    }
+
+    var expenses = [
+      { id: uid("exp"), title: "Campus Mess & Tiffin", amount: 140, category: "food", date: todayIso, note: "UPI", essential: true },
+      { id: uid("exp"), title: "Iced Coffee & Snack", amount: 160, category: "coffee", date: todayIso, note: "Campus cafe", essential: false },
+      { id: uid("exp"), title: "Campus Mess Lunch", amount: 520, category: "food", date: weekDay(0, 0), note: "Weekly pass", essential: true },
+      { id: uid("exp"), title: "Metro Smart Card Top-up", amount: 400, category: "transport", date: weekDay(0, 1), note: "Commute", essential: true },
+      { id: uid("exp"), title: "Late-night Food Delivery", amount: 580, category: "food", date: weekDay(0, 1), note: "Exam prep", essential: false },
+      { id: uid("exp"), title: "Cold Brew + Muffin", amount: 290, category: "coffee", date: weekDay(0, 2), note: "Library break", essential: false },
+      { id: uid("exp"), title: "Lab Manual & Printouts", amount: 260, category: "textbooks", date: weekDay(0, 2), note: "Print shop", essential: true },
+      { id: uid("exp"), title: "Canteen Group Lunch", amount: 490, category: "food", date: weekDay(0, 3), note: "Split UPI", essential: false },
+      { id: uid("exp"), title: "Movie & Popcorn", amount: 520, category: "entertainment", date: weekDay(0, 5), note: "Weekend", essential: false },
+
+      { id: uid("exp"), title: "Hostel Mess Meal Plan", amount: 620, category: "food", date: weekDay(1, 0), note: "Weekly", essential: true },
+      { id: uid("exp"), title: "Tea & Samosa", amount: 110, category: "coffee", date: weekDay(1, 1), note: "Cash", essential: false },
+      { id: uid("exp"), title: "Bus Pass", amount: 350, category: "transport", date: weekDay(1, 1), note: "Student pass", essential: true },
+      { id: uid("exp"), title: "Cloud Storage + Music", amount: 299, category: "subscriptions", date: weekDay(1, 2), note: "Monthly", essential: false },
+      { id: uid("exp"), title: "Grocery & Fruits", amount: 420, category: "food", date: weekDay(1, 3), note: "Market", essential: true },
+      { id: uid("exp"), title: "Filter Coffee", amount: 95, category: "coffee", date: weekDay(1, 4), note: "Canteen", essential: false },
+      { id: uid("exp"), title: "Bowling Night", amount: 380, category: "entertainment", date: weekDay(1, 5), note: "Friends", essential: false },
+
+      { id: uid("exp"), title: "Hostel Rent Share", amount: 3800, category: "housing", date: weekDay(2, 0), note: "Bank transfer", essential: true },
+      { id: uid("exp"), title: "Algorithms Reference Book", amount: 690, category: "textbooks", date: weekDay(2, 2), note: "Used copy", essential: true },
+      { id: uid("exp"), title: "Dinner Out", amount: 540, category: "food", date: weekDay(2, 4), note: "UPI", essential: false },
+      { id: uid("exp"), title: "Weekly Groceries", amount: 780, category: "food", date: weekDay(3, 1), note: "", essential: true },
+      { id: uid("exp"), title: "AI Study Tool Pro", amount: 450, category: "subscriptions", date: weekDay(3, 5), note: "Student plan", essential: true },
+      { id: uid("exp"), title: "Mess & Dining", amount: 1150, category: "food", date: weekDay(4, 2), note: "", essential: true },
+      { id: uid("exp"), title: "Hostel Wifi & Electricity", amount: 1450, category: "housing", date: weekDay(5, 3), note: "", essential: true }
+    ];
+
+    var income = [
+      { id: uid("inc"), title: "Monthly Allowance", amount: 8000, source: "allowance", date: toISODate(startOfMonth(now)), note: "Parents transfer" },
+      { id: uid("inc"), title: "Python Tutoring (2 sessions)", amount: 1800, source: "part-time", date: weekDay(1, 3), note: "Junior batch" },
+      { id: uid("inc"), title: "Merit Scholarship Stipend", amount: 4500, source: "scholarship", date: weekDay(3, 1), note: "Semester installment" }
+    ];
+
+    var recurring = [
+      { id: uid("rec"), kind: "expense", title: "Hostel Rent & Mess Base", amount: 3800, categoryOrSource: "housing", frequency: "monthly", nextDate: toISODate(addDays(now, 12)), active: true },
+      { id: uid("rec"), kind: "expense", title: "Metro Travel Pass", amount: 400, categoryOrSource: "transport", frequency: "weekly", nextDate: toISODate(addDays(now, 5)), active: true },
+      { id: uid("rec"), kind: "income", title: "Monthly Allowance", amount: 8000, categoryOrSource: "allowance", frequency: "monthly", nextDate: toISODate(addDays(now, 13)), active: true }
+    ];
+
+    var splits = [
+      {
+        id: uid("spl"),
+        title: "Hostel Pizza & Drinks",
+        totalAmount: 900,
+        paidBy: "You",
+        date: weekDay(0, 2),
+        settled: false,
+        participants: [
+          { name: "You", share: 300 },
+          { name: "Rohan", share: 300 },
+          { name: "Meera", share: 300 }
+        ]
+      },
+      {
+        id: uid("spl"),
+        title: "Shared Lab Printout Bundle",
+        totalAmount: 300,
+        paidBy: "Rohan",
+        date: weekDay(0, 1),
+        settled: false,
+        participants: [
+          { name: "You", share: 150 },
+          { name: "Rohan", share: 150 }
+        ]
+      }
+    ];
+
+    var t1Id = uid("tsk");
+    var t2Id = uid("tsk");
+    var tasks = [
+      {
+        id: t1Id,
+        title: "Operating Systems Lab 4: Process Scheduler",
+        course: "CS301",
+        deadline: deadlineIn(1, 23),
+        estimatedHours: 5,
+        loggedMinutes: 50,
+        complexity: "heavy",
+        notes: "Implement MLFQ + benchmark comparison",
+        done: false,
+        isExam: false,
+        dependsOnId: "",
+        recurrence: "none",
+        subtasks: [
+          { id: uid("sub"), title: "Read scheduler spec & starter code", done: true },
+          { id: uid("sub"), title: "Implement 3-level queue priority boost", done: false },
+          { id: uid("sub"), title: "Run turnaround benchmark & plot table", done: false }
+        ]
+      },
+      {
+        id: t2Id,
+        title: "Linear Algebra Midterm Exam",
+        course: "MATH204",
+        deadline: deadlineIn(3, 10),
+        estimatedHours: 4.5,
+        loggedMinutes: 30,
+        complexity: "heavy",
+        notes: "Eigenvalues, SVD, Orthogonality",
+        done: false,
+        isExam: true,
+        dependsOnId: "",
+        recurrence: "none",
+        subtasks: [
+          { id: uid("sub"), title: "Summarize Ch. 5 & 6 theorems", done: true },
+          { id: uid("sub"), title: "Solve past 2 midterm papers", done: false }
+        ]
+      },
+      {
+        id: uid("tsk"),
+        title: "Submit Scholarship Renewal Form",
+        course: "Admin",
+        deadline: deadlineIn(0, 21),
+        estimatedHours: 0.5,
+        loggedMinutes: 0,
+        complexity: "light",
+        notes: "Attach semester grade sheet PDF",
+        done: false,
+        isExam: false,
+        dependsOnId: "",
+        recurrence: "none",
+        subtasks: []
+      },
+      {
+        id: uid("tsk"),
+        title: "Database Design Mini-Project Presentation",
+        course: "CS312",
+        deadline: deadlineIn(4, 17),
+        estimatedHours: 4,
+        loggedMinutes: 25,
+        complexity: "heavy",
+        notes: "Depends on OS Lab crunch clearing first",
+        done: false,
+        isExam: false,
+        dependsOnId: t1Id,
+        recurrence: "none",
+        subtasks: [
+          { id: uid("sub"), title: "Normalize schema to 3NF", done: false },
+          { id: uid("sub"), title: "Create 6 demo slides", done: false }
+        ]
+      },
+      {
+        id: uid("tsk"),
+        title: "Weekly DSA Practice Sheet",
+        course: "CS210",
+        deadline: deadlineIn(5, 20),
+        estimatedHours: 2,
+        loggedMinutes: 0,
+        complexity: "medium",
+        notes: "Graphs & Shortest Paths",
+        done: false,
+        isExam: false,
+        dependsOnId: "",
+        recurrence: "weekly",
+        subtasks: []
+      },
+      {
+        id: uid("tsk"),
+        title: "Physics Lab Observation Upload",
+        course: "PHY102",
+        deadline: deadlineIn(-1, 17),
+        estimatedHours: 1,
+        loggedMinutes: 60,
+        complexity: "light",
+        notes: "Completed and submitted",
+        done: true,
+        isExam: false,
+        dependsOnId: "",
+        recurrence: "none",
+        subtasks: []
+      }
+    ];
+
+    var goals = [
+      { id: uid("gol"), title: "Noise-Cancelling Study Headphones", target: 6000, saved: 3400, targetDate: toISODate(addDays(now, 45)) },
+      { id: uid("gol"), title: "Next Semester Textbooks Buffer", target: 3500, saved: 1500, targetDate: toISODate(addDays(now, 30)) }
+    ];
+
+    var timetable = [
+      { id: uid("tt"), day: 1, course: "CS301 Operating Systems", room: "LH-204", startTime: "09:00", endTime: "10:00" },
+      { id: uid("tt"), day: 1, course: "MATH204 Linear Algebra", room: "AB-102", startTime: "11:00", endTime: "12:00" },
+      { id: uid("tt"), day: 2, course: "CS312 Database Systems", room: "Lab-3", startTime: "14:00", endTime: "16:00" },
+      { id: uid("tt"), day: 3, course: "CS301 Operating Systems", room: "LH-204", startTime: "09:00", endTime: "10:00" },
+      { id: uid("tt"), day: 4, course: "MATH204 Linear Algebra", room: "AB-102", startTime: "11:00", endTime: "12:00" },
+      { id: uid("tt"), day: 5, course: "CS312 Database Systems", room: "LH-105", startTime: "10:00", endTime: "11:00" }
+    ];
+
+    var attendance = [
+      { id: uid("att"), course: "CS301 Operating Systems", attended: 22, total: 26, targetPct: 75 },
+      { id: uid("att"), course: "MATH204 Linear Algebra", attended: 19, total: 24, targetPct: 75 },
+      { id: uid("att"), course: "CS312 Database Systems", attended: 15, total: 21, targetPct: 75 }
+    ];
+
+    var grades = [
+      { id: uid("grd"), course: "CS301 Operating Systems", credits: 4, gradePoints: 9, letter: "A" },
+      { id: uid("grd"), course: "MATH204 Linear Algebra", credits: 4, gradePoints: 8, letter: "B+" },
+      { id: uid("grd"), course: "CS312 Database Systems", credits: 3, gradePoints: 9, letter: "A" },
+      { id: uid("grd"), course: "ENG108 Technical Writing", credits: 2, gradePoints: 10, letter: "A+" }
+    ];
+
+    var semesterEvents = [
+      { id: uid("sem"), title: "Midterm Exam Week Starts", date: toISODate(addDays(now, 3)), kind: "Exam" },
+      { id: uid("sem"), title: "Mini-Project Demo Day", date: toISODate(addDays(now, 10)), kind: "Project" },
+      { id: uid("sem"), title: "Hostel Fee Second Installment", date: toISODate(addDays(now, 18)), kind: "Finance" }
+    ];
+
+    var notes = [
+      { id: uid("nte"), title: "MLFQ Scheduler Rules Cheat Sheet", course: "CS301", content: "Rule 1: Priority(A) > Priority(B) => A runs. Rule 5: Boost all jobs to top queue every S ms to prevent starvation.", url: "", updatedAt: todayIso },
+      { id: uid("nte"), title: "MIT 18.06 Linear Algebra Lectures", course: "MATH204", content: "Watch Lecture 21 (Eigenvalues & Eigenvectors) before midterm.", url: "https://ocw.mit.edu", updatedAt: todayIso }
+    ];
+
+    return {
+      settings: {
+        currency: "INR",
+        theme: "light",
+        notificationsEnabled: false,
+        studyStartHour: 8,
+        studyEndHour: 22
+      },
+      customCategories: [],
+      expenses: expenses,
+      income: income,
+      recurring: recurring,
+      splits: splits,
+      tasks: tasks,
+      budgets: buildDefaultBudgets(),
+      goals: goals,
+      timetable: timetable,
+      attendance: attendance,
+      grades: grades,
+      semesterEvents: semesterEvents,
+      notes: notes,
+      gamification: {
+        xp: 340,
+        streakDays: 4,
+        lastActiveDate: todayIso,
+        challengesClaimed: []
+      },
+      focusLog: {
+        date: todayIso,
+        minutes: 50,
+        sessions: 2
+      }
+    };
+  }
+
+  function normalizeState(raw) {
+    var base = createEmptyState();
+    if (!raw || typeof raw !== "object") return base;
+    base.settings = Object.assign(base.settings, raw.settings || {});
+    base.customCategories = Array.isArray(raw.customCategories) ? raw.customCategories : [];
+    base.expenses = Array.isArray(raw.expenses) ? raw.expenses : [];
+    base.income = Array.isArray(raw.income) ? raw.income : [];
+    base.recurring = Array.isArray(raw.recurring) ? raw.recurring : [];
+    base.splits = Array.isArray(raw.splits) ? raw.splits : [];
+    base.tasks = (Array.isArray(raw.tasks) ? raw.tasks : []).map(function (t) {
+      return Object.assign({
+        isExam: false,
+        dependsOnId: "",
+        recurrence: "none",
+        subtasks: []
+      }, t);
+    });
+    base.goals = Array.isArray(raw.goals) ? raw.goals : [];
+    base.timetable = Array.isArray(raw.timetable) ? raw.timetable : [];
+    base.attendance = Array.isArray(raw.attendance) ? raw.attendance : [];
+    base.grades = Array.isArray(raw.grades) ? raw.grades : [];
+    base.semesterEvents = Array.isArray(raw.semesterEvents) ? raw.semesterEvents : [];
+    base.notes = Array.isArray(raw.notes) ? raw.notes : [];
+    if (raw.gamification && typeof raw.gamification === "object") {
+      base.gamification = Object.assign(base.gamification, raw.gamification);
+    }
+    if (raw.budgets && typeof raw.budgets === "object") {
+      base.budgets.overallMonthly = Number(raw.budgets.overallMonthly) || base.budgets.overallMonthly;
+      base.budgets.categories = Object.assign(base.budgets.categories, raw.budgets.categories || {});
+    }
+    var today = toISODate(new Date());
+    if (raw.focusLog && raw.focusLog.date === today) {
+      base.focusLog = {
+        date: today,
+        minutes: Number(raw.focusLog.minutes) || 0,
+        sessions: Number(raw.focusLog.sessions) || 0
+      };
+    }
+    return base;
+  }
+
+  function loadProfiles() {
+    try {
+      var raw = localStorage.getItem(PROFILES_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+
+    var defaultProfile = {
+      activeId: "default",
+      profiles: [{ id: "default", name: "Athul (Default)", major: "Computer Science", semester: "Sem 5" }]
+    };
+    saveProfiles(defaultProfile);
+    return defaultProfile;
+  }
+
+  function saveProfiles(registry) {
+    try {
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(registry));
+    } catch (e) {}
+  }
+
+  function loadState(profileId) {
+    var pid = profileId || loadProfiles().activeId || "default";
+    try {
+      var raw = localStorage.getItem(PROFILE_PREFIX + pid);
+      if (!raw && pid === "default") {
+        // Migrate legacy v1 if present
+        var legacy = localStorage.getItem(LEGACY_KEY);
+        if (legacy) {
+          var migrated = normalizeState(JSON.parse(legacy));
+          saveState(migrated, pid);
+          return migrated;
+        }
+      }
+      if (!raw) {
+        var demo = pid === "default" ? createDemoState() : createEmptyState();
+        saveState(demo, pid);
+        return demo;
+      }
+      return normalizeState(JSON.parse(raw));
+    } catch (e) {
+      return createDemoState();
+    }
+  }
+
+  function saveState(state, profileId) {
+    var pid = profileId || loadProfiles().activeId || "default";
+    try {
+      localStorage.setItem(PROFILE_PREFIX + pid, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  global.CampusFlow = global.CampusFlow || {};
+  global.CampusFlow.Storage = {
+    DEFAULT_CATEGORIES: DEFAULT_CATEGORIES,
+    INCOME_SOURCES: INCOME_SOURCES,
+    CURRENCIES: CURRENCIES,
+    uid: uid,
+    toISODate: toISODate,
+    toDateTimeLocal: toDateTimeLocal,
+    parseLocalDate: parseLocalDate,
+    addDays: addDays,
+    startOfWeekMonday: startOfWeekMonday,
+    startOfMonth: startOfMonth,
+    endOfMonth: endOfMonth,
+    getAllCategories: getAllCategories,
+    getCategory: getCategory,
+    getIncomeSource: getIncomeSource,
+    formatMoney: formatMoney,
+    createEmptyState: createEmptyState,
+    createDemoState: createDemoState,
+    loadProfiles: loadProfiles,
+    saveProfiles: saveProfiles,
+    loadState: loadState,
+    normalizeState: normalizeState,
+    saveState: saveState
+  };
+})(window);
+</script><script>window.CampusFlow.Storage.CATEGORIES = window.CampusFlow.Storage.DEFAULT_CATEGORIES;</script>
+<script>(function (global) {
+  "use strict";
+
+  var S = global.CampusFlow.Storage;
+
+  function sumAmounts(list) {
+    var total = 0;
+    for (var i = 0; i < list.length; i++) {
+      total += Number(list[i].amount) || 0;
+    }
+    return total;
+  }
+
+  function groupByCategory(list, state) {
+    var map = {};
+    S.getAllCategories(state).forEach(function (c) {
+      map[c.id] = 0;
+    });
+    list.forEach(function (e) {
+      var cat = map.hasOwnProperty(e.category) ? e.category : "other";
+      map[cat] += Number(e.amount) || 0;
+    });
+    return map;
+  }
+
+  function filterByRange(items, startDate, endDate) {
+    var startStr = S.toISODate(startDate);
+    var endStr = S.toISODate(endDate);
+    return items.filter(function (e) {
+      return e.date >= startStr && e.date <= endStr;
+    });
+  }
+
+  function buildWeeklyBucket(expenses, weekStart, state) {
+    var weekEnd = S.addDays(weekStart, 6);
+    var items = filterByRange(expenses, weekStart, weekEnd);
+    var daily = [0, 0, 0, 0, 0, 0, 0];
+    var essential = 0;
+    var discretionary = 0;
+
+    items.forEach(function (e) {
+      var d = S.parseLocalDate(e.date);
+      var dow = (d.getDay() + 6) % 7;
+      var amt = Number(e.amount) || 0;
+      daily[dow] += amt;
+      if (e.essential !== false) essential += amt;
+      else discretionary += amt;
+    });
+
+    return {
+      start: weekStart,
+      end: weekEnd,
+      items: items,
+      total: sumAmounts(items),
+      dailyTotals: daily,
+      byCategory: groupByCategory(items, state),
+      essentialTotal: essential,
+      discretionaryTotal: discretionary
+    };
+  }
+
+  function buildMonthlyBucket(expenses, year, monthIndex, state) {
+    var start = new Date(year, monthIndex, 1);
+    var end = new Date(year, monthIndex + 1, 0);
+    var items = filterByRange(expenses, start, end);
+    var essential = 0;
+    var discretionary = 0;
+
+    items.forEach(function (e) {
+      var amt = Number(e.amount) || 0;
+      if (e.essential !== false) essential += amt;
+      else discretionary += amt;
+    });
+
+    return {
+      start: start,
+      end: end,
+      daysInMonth: end.getDate(),
+      items: items,
+      total: sumAmounts(items),
+      byCategory: groupByCategory(items, state),
+      essentialTotal: essential,
+      discretionaryTotal: discretionary
+    };
+  }
+
+  function pctChange(current, previous) {
+    if (previous <= 0) return current > 0 ? 100 : 0;
+    return ((current - previous) / previous) * 100;
+  }
+
+  function computeSplitBalances(splits) {
+    var balances = {}; // person -> net amount (+ means they owe you, - means you owe them)
+    (splits || []).forEach(function (sp) {
+      if (sp.settled) return;
+      var participants = Array.isArray(sp.participants) ? sp.participants : [];
+      if (sp.paidBy === "You") {
+        participants.forEach(function (p) {
+          if (p.name && p.name !== "You") {
+            balances[p.name] = (balances[p.name] || 0) + (Number(p.share) || 0);
+          }
+        });
+      } else {
+        var yourEntry = participants.find(function (p) { return p.name === "You"; });
+        if (yourEntry) {
+          balances[sp.paidBy] = (balances[sp.paidBy] || 0) - (Number(yourEntry.share) || 0);
+        }
+      }
+    });
+    return Object.keys(balances).map(function (name) {
+      return { name: name, amount: Math.round(balances[name] * 100) / 100 };
+    }).filter(function (b) { return Math.abs(b.amount) > 0.01; });
+  }
+
+  function buildMonthCalendarMap(expenses, year, monthIndex) {
+    var prefix = year + "-" + (monthIndex + 1 < 10 ? "0" + (monthIndex + 1) : (monthIndex + 1)) + "-";
+    var map = {};
+    expenses.forEach(function (e) {
+      if (e.date && e.date.indexOf(prefix) === 0) {
+        var day = Number(e.date.slice(8, 10));
+        map[day] = (map[day] || 0) + (Number(e.amount) || 0);
+      }
+    });
+    return map;
+  }
+
+  function computeReport(state, nowInput) {
+    var now = nowInput ? new Date(nowInput.getTime()) : new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var todayStr = S.toISODate(today);
+    var thisMon = S.startOfWeekMonday(today);
+    var prevMon = S.addDays(thisMon, -7);
+
+    var thisWeek = buildWeeklyBucket(state.expenses, thisMon, state);
+    var prevWeek = buildWeeklyBucket(state.expenses, prevMon, state);
+
+    var sixWeeks = [];
+    for (var w = 5; w >= 0; w--) {
+      var ws = S.addDays(thisMon, -w * 7);
+      var bucket = buildWeeklyBucket(state.expenses, ws, state);
+      var label = w === 0 ? "This Wk" : (w === 1 ? "Last Wk" : (ws.getDate() + "/" + (ws.getMonth() + 1)));
+      sixWeeks.push({ label: label, total: bucket.total, start: ws });
+    }
+
+    var thisMonth = buildMonthlyBucket(state.expenses, today.getFullYear(), today.getMonth(), state);
+    var prevMonthDate = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+    var prevMonth = buildMonthlyBucket(state.expenses, prevMonthDate.getFullYear(), prevMonthDate.getMonth(), state);
+
+    // Income metrics
+    var monthStart = S.startOfMonth(today);
+    var monthEnd = S.endOfMonth(today);
+    var prevMonthStart = new Date(prevMonthDate.getFullYear(), prevMonthDate.getMonth(), 1);
+    var prevMonthEnd = new Date(prevMonthDate.getFullYear(), prevMonthDate.getMonth() + 1, 0);
+
+    var thisMonthIncomeItems = filterByRange(state.income || [], monthStart, monthEnd);
+    var prevMonthIncomeItems = filterByRange(state.income || [], prevMonthStart, prevMonthEnd);
+    var thisMonthIncome = sumAmounts(thisMonthIncomeItems);
+    var prevMonthIncome = sumAmounts(prevMonthIncomeItems);
+    var totalIncomeAll = sumAmounts(state.income || []);
+    var totalExpenseAll = sumAmounts(state.expenses || []);
+
+    var todayExpenses = state.expenses.filter(function (e) { return e.date === todayStr; });
+    var todaySpent = sumAmounts(todayExpenses);
+
+    var daysElapsed = Math.max(1, today.getDate());
+    var dailyAvg = thisMonth.total / daysElapsed;
+    var projectedMonthTotal = dailyAvg * thisMonth.daysInMonth;
+
+    // Recent 14-day burn rate for prediction
+    var last14 = filterByRange(state.expenses, S.addDays(today, -13), today);
+    var recentDailyBurn = sumAmounts(last14) / 14;
+    var effectiveBurn = recentDailyBurn > 0 ? (recentDailyBurn * 0.6 + dailyAvg * 0.4) : dailyAvg;
+
+    var overallCap = Number(state.budgets.overallMonthly) || 0;
+    var monthlyPool = overallCap > 0 ? overallCap : thisMonthIncome;
+    var remainingBudget = monthlyPool - thisMonth.total;
+    var daysUntilRunOut = effectiveBurn > 0
+      ? (remainingBudget > 0 ? Math.floor(remainingBudget / effectiveBurn) : 0)
+      : 999;
+    var runOutDate = daysUntilRunOut < 365 ? S.toISODate(S.addDays(today, daysUntilRunOut)) : null;
+
+    // Alerts
+    var alerts = [];
+    if (overallCap > 0) {
+      var overallPct = (thisMonth.total / overallCap) * 100;
+      if (overallPct >= 100) {
+        alerts.push({
+          level: "danger",
+          categoryId: "overall",
+          title: "Monthly budget exceeded",
+          message: "Spent " + S.formatMoney(thisMonth.total, state.settings.currency) +
+            " against " + S.formatMoney(overallCap, state.settings.currency) + " cap (" + Math.round(overallPct) + "%)."
+        });
+      } else if (overallPct >= 80) {
+        alerts.push({
+          level: "warning",
+          categoryId: "overall",
+          title: "Approaching monthly cap",
+          message: Math.round(overallPct) + "% used (" + S.formatMoney(overallCap - thisMonth.total, state.settings.currency) + " left)."
+        });
+      }
+    }
+
+    S.getAllCategories(state).forEach(function (cat) {
+      var cap = Number(state.budgets.categories[cat.id]) || 0;
+      if (cap <= 0) return;
+      var spent = thisMonth.byCategory[cat.id] || 0;
+      var pct = (spent / cap) * 100;
+      if (pct >= 100) {
+        alerts.push({
+          level: "danger",
+          categoryId: cat.id,
+          title: cat.label + " cap exceeded",
+          message: S.formatMoney(spent, state.settings.currency) + " / " + S.formatMoney(cap, state.settings.currency)
+        });
+      } else if (pct >= 80) {
+        alerts.push({
+          level: "warning",
+          categoryId: cat.id,
+          title: cat.label + " at " + Math.round(pct) + "%",
+          message: S.formatMoney(cap - spent, state.settings.currency) + " left this month."
+        });
+      }
+    });
+
+    return {
+      today: today,
+      todayStr: todayStr,
+      todaySpent: todaySpent,
+      thisWeek: thisWeek,
+      prevWeek: prevWeek,
+      weekDelta: thisWeek.total - prevWeek.total,
+      weekPctChange: pctChange(thisWeek.total, prevWeek.total),
+      sixWeeks: sixWeeks,
+      thisMonth: thisMonth,
+      prevMonth: prevMonth,
+      monthDelta: thisMonth.total - prevMonth.total,
+      monthPctChange: pctChange(thisMonth.total, prevMonth.total),
+      thisMonthIncome: thisMonthIncome,
+      prevMonthIncome: prevMonthIncome,
+      netMonthCashflow: thisMonthIncome - thisMonth.total,
+      netAllTimeBalance: totalIncomeAll - totalExpenseAll,
+      daysElapsed: daysElapsed,
+      dailyAvg: dailyAvg,
+      effectiveBurn: effectiveBurn,
+      projectedMonthTotal: projectedMonthTotal,
+      remainingBudget: remainingBudget,
+      monthlyPool: monthlyPool,
+      daysUntilRunOut: daysUntilRunOut,
+      runOutDate: runOutDate,
+      splitBalances: computeSplitBalances(state.splits),
+      alerts: alerts
+    };
+  }
+
+  function buildCategoryComparison(state, report, mode) {
+    var curMap = mode === "monthly" ? report.thisMonth.byCategory : report.thisWeek.byCategory;
+    var prevMap = mode === "monthly" ? report.prevMonth.byCategory : report.prevWeek.byCategory;
+    var curTotal = mode === "monthly" ? report.thisMonth.total : report.thisWeek.total;
+
+    var rows = S.getAllCategories(state).map(function (cat) {
+      var cur = curMap[cat.id] || 0;
+      var prev = prevMap[cat.id] || 0;
+      return {
+        category: cat,
+        current: cur,
+        previous: prev,
+        delta: cur - prev,
+        pctChange: pctChange(cur, prev),
+        share: curTotal > 0 ? (cur / curTotal) * 100 : 0
+      };
+    }).filter(function (r) { return r.current > 0 || r.previous > 0; });
+
+    rows.sort(function (a, b) {
+      if (b.current !== a.current) return b.current - a.current;
+      return b.delta - a.delta;
+    });
+    return rows;
+  }
+
+  var CATEGORY_TIPS = {
+    food: "Batch-prep 2-3 meals or stick to the campus meal plan on busy study days instead of delivery apps.",
+    coffee: "Brew coffee/tea in your room 3 days a week to trim cafe runs without skipping hangouts.",
+    entertainment: "Use student ID discounts, campus film clubs, and free college events before paid outings.",
+    subscriptions: "Pause unused streaming/apps or switch to student-discounted plans.",
+    transport: "Bundle errands into one trip and use semester transit passes.",
+    textbooks: "Use library reserve copies, PDFs, or senior hand-me-downs before buying new editions.",
+    housing: "Track shared utilities evenly and split recurring costs with roommates.",
+    other: "Use a 48-hour pause before unplanned purchases."
+  };
+
+  function generateInsights(state, report, mode) {
+    var cur = state.settings.currency;
+    var rows = buildCategoryComparison(state, report, mode);
+    var periodName = mode === "monthly" ? "month" : "week";
+    var insights = [];
+
+    if (rows.length === 0) {
+      insights.push({
+        type: "tip",
+        title: "Log expenses to unlock smart coaching",
+        body: "Add daily expenses or try the natural-language bar (e.g., 'Spent 120 on lunch today').",
+        action: "Your weekly & monthly comparisons appear automatically."
+      });
+      return insights;
+    }
+
+    var spikes = rows.filter(function (r) { return r.delta > 0 && r.current > 0; })
+      .sort(function (a, b) { return b.delta - a.delta; });
+
+    if (spikes.length > 0) {
+      var top = spikes[0];
+      var pctText = top.previous > 0 ? ("up " + Math.round(top.pctChange) + "%") : ("new this " + periodName);
+      var saveEst = mode === "weekly" ? top.delta * 4 : top.delta * 0.5;
+      insights.push({
+        type: "warn",
+        title: "Spending spike: " + top.category.label + " (" + pctText + ")",
+        body: S.formatMoney(top.current, cur) + " spent this " + periodName + " vs. " + S.formatMoney(top.previous, cur) + " last " + periodName + ".",
+        action: (CATEGORY_TIPS[top.category.id] || CATEGORY_TIPS.other) + " Saves ~" + S.formatMoney(saveEst, cur) + "/month."
+      });
+    } else {
+      insights.push({
+        type: "good",
+        title: "Zero category spikes this " + periodName + "!",
+        body: "Your spending stayed flat or dropped across every category compared to last " + periodName + ".",
+        action: "Move surplus cash toward a Savings Goal."
+      });
+    }
+
+    // Run-out prediction insight
+    if (report.monthlyPool > 0 && report.effectiveBurn > 0) {
+      var remainingDaysInMonth = Math.max(1, report.thisMonth.daysInMonth - report.daysElapsed + 1);
+      if (report.daysUntilRunOut < remainingDaysInMonth) {
+        insights.push({
+          type: "warn",
+          title: "Run-out forecast: ~" + report.daysUntilRunOut + " days left (" + (report.runOutDate || "soon") + ")",
+          body: "At your 14-day burn rate of " + S.formatMoney(Math.round(report.effectiveBurn), cur) + "/day, your budget may run out before month-end.",
+          action: "Aim for " + S.formatMoney(Math.max(0, Math.round(report.remainingBudget / remainingDaysInMonth)), cur) + "/day to last the full month."
+        });
+      } else {
+        insights.push({
+          type: "good",
+          title: "Runway covers full month (" + report.daysUntilRunOut + "d at current pace)",
+          body: "Burn rate is " + S.formatMoney(Math.round(report.effectiveBurn), cur) + "/day against " + S.formatMoney(Math.round(report.remainingBudget), cur) + " remaining.",
+          action: "Keep discretionary spend under 30% to build your emergency buffer."
+        });
+      }
+    }
+
+    // Net cashflow vs income
+    if (report.thisMonthIncome > 0) {
+      var savingsRate = ((report.thisMonthIncome - report.thisMonth.total) / report.thisMonthIncome) * 100;
+      insights.push({
+        type: savingsRate >= 15 ? "good" : "tip",
+        title: "Monthly net cashflow: " + S.formatMoney(report.netMonthCashflow, cur),
+        body: "Income this month is " + S.formatMoney(report.thisMonthIncome, cur) + " vs. " + S.formatMoney(report.thisMonth.total, cur) + " spent.",
+        action: savingsRate >= 15
+          ? ("You are saving " + Math.round(savingsRate) + "% of monthly income — great habit!")
+          : "Look for small part-time/tutoring gigs or trim cafe/delivery spends to stay cashflow-positive."
+      });
+    }
+
+    return insights;
+  }
+
+  function exportExpensesCSV(state) {
+    var rows = [["Type", "Date", "Title", "Category/Source", "Amount", "Essential", "Note"]];
+    state.expenses.forEach(function (e) {
+      var cat = S.getCategory(e.category, state).label;
+      rows.push(["Expense", e.date, e.title, cat, e.amount, e.essential !== false ? "Yes" : "No", e.note || ""]);
+    });
+    (state.income || []).forEach(function (i) {
+      var src = S.getIncomeSource(i.source).label;
+      rows.push(["Income", i.date, i.title, src, i.amount, "-", i.note || ""]);
+    });
+    return rows.map(function (r) {
+      return r.map(function (cell) {
+        var s = String(cell == null ? "" : cell).replace(/"/g, '""');
+        return '"' + s + '"';
+      }).join(",");
+    }).join("\r\n");
+  }
+
+  global.CampusFlow.Analytics = {
+    computeReport: computeReport,
+    buildCategoryComparison: buildCategoryComparison,
+    buildMonthCalendarMap: buildMonthCalendarMap,
+    computeSplitBalances: computeSplitBalances,
+    generateInsights: generateInsights,
+    exportExpensesCSV: exportExpensesCSV
+  };
+})(window);
+</script>
+<script>(function (global) {
+  "use strict";
+
+  var S = global.CampusFlow.Storage;
+
+  function complexityBonus(level) {
+    if (level === "heavy") return 10;
+    if (level === "medium") return 6;
+    return 2;
+  }
+
+  function formatTimeLeft(msLeft) {
+    if (msLeft <= 0) {
+      var overdueHrs = Math.abs(Math.round(msLeft / 3600000));
+      if (overdueHrs < 24) return "Overdue by " + Math.max(1, overdueHrs) + "h";
+      return "Overdue by " + Math.round(overdueHrs / 24) + "d";
+    }
+    var hrs = msLeft / 3600000;
+    if (hrs < 24) return "Due in " + Math.max(1, Math.round(hrs)) + "h";
+    var days = Math.ceil(hrs / 24);
+    return days === 1 ? "Due tomorrow" : "Due in " + days + " days";
+  }
+
+  function computeRemainingHours(task) {
+    var estHours = Math.max(0.5, Number(task.estimatedHours) || 1);
+    var loggedHours = (Number(task.loggedMinutes) || 0) / 60;
+    var subRatioDone = 0;
+    if (Array.isArray(task.subtasks) && task.subtasks.length > 0) {
+      var doneSub = task.subtasks.filter(function (st) { return st.done; }).length;
+      subRatioDone = doneSub / task.subtasks.length;
+    }
+    var effectiveProgress = Math.max(loggedHours, estHours * subRatioDone * 0.85);
+    return Math.max(0.25, Math.round((estHours - effectiveProgress) * 10) / 10);
+  }
+
+  function scoreTask(task, allTasks, nowInput) {
+    var now = nowInput ? nowInput.getTime() : Date.now();
+    var deadlineMs = new Date(task.deadline).getTime();
+    var msLeft = isNaN(deadlineMs) ? 7 * 86400000 : (deadlineMs - now);
+    var hoursLeft = msLeft / 3600000;
+    var daysLeft = Math.max(0.4, hoursLeft / 24);
+    var remainingHours = computeRemainingHours(task);
+
+    // Dependency check
+    var isBlocked = false;
+    var blockedByTitle = "";
+    if (task.dependsOnId && Array.isArray(allTasks)) {
+      var prereq = allTasks.find(function (t) { return t.id === task.dependsOnId; });
+      if (prereq && !prereq.done) {
+        isBlocked = true;
+        blockedByTitle = prereq.title;
+      }
+    }
+
+    // Boost if other active tasks depend on this task
+    var unblocksCount = 0;
+    if (!task.done && Array.isArray(allTasks)) {
+      unblocksCount = allTasks.filter(function (t) {
+        return !t.done && t.dependsOnId === task.id;
+      }).length;
+    }
+
+    var urgency = 0;
+    if (hoursLeft <= 0) urgency = 55;
+    else if (hoursLeft <= 24) urgency = 46 + (1 - hoursLeft / 24) * 9;
+    else if (hoursLeft <= 72) urgency = 32 + (1 - (hoursLeft - 24) / 48) * 14;
+    else if (hoursLeft <= 168) urgency = 15 + (1 - (hoursLeft - 72) / 96) * 17;
+    else urgency = Math.max(4, 15 - (hoursLeft - 168) / 48);
+
+    var dailyPressure = remainingHours / daysLeft;
+    var pressure = Math.min(35, dailyPressure * 9.5 + Math.min(8, remainingHours * 1.1));
+    var comp = complexityBonus(task.complexity);
+    var examBoost = task.isExam ? 6 : 0;
+    var depBoost = unblocksCount * 8;
+    var blockedPenalty = isBlocked ? -18 : 0;
+
+    var score = Math.max(1, Math.min(100, Math.round(urgency + pressure + comp + examBoost + depBoost + blockedPenalty)));
+    if (task.done) score = 0;
+
+    var tier = "low";
+    if (!task.done) {
+      if (hoursLeft <= 0 || score >= 75) tier = "critical";
+      else if (score >= 52) tier = "high";
+      else if (score >= 30) tier = "medium";
+    }
+
+    var reason = "";
+    if (task.done) reason = "Completed";
+    else if (isBlocked) reason = "Blocked by: " + blockedByTitle;
+    else if (hoursLeft <= 0) reason = "Overdue — finish or reschedule";
+    else if (unblocksCount > 0) reason = "Prerequisite for " + unblocksCount + " task(s)";
+    else if (remainingHours <= 1 && hoursLeft <= 48) reason = "Quick win (" + remainingHours.toFixed(1) + "h)";
+    else if (dailyPressure >= 2.0) reason = "High load (" + dailyPressure.toFixed(1) + "h/day needed)";
+    else if (task.isExam) reason = "Exam prep · " + dailyPressure.toFixed(1) + "h/day";
+    else reason = dailyPressure.toFixed(1) + "h/day pace";
+
+    return {
+      task: task,
+      score: score,
+      tier: tier,
+      msLeft: msLeft,
+      hoursLeft: hoursLeft,
+      remainingHours: remainingHours,
+      dailyPressure: dailyPressure,
+      isBlocked: isBlocked,
+      blockedByTitle: blockedByTitle,
+      unblocksCount: unblocksCount,
+      timeLeftLabel: formatTimeLeft(msLeft),
+      reason: reason
+    };
+  }
+
+  function prioritizeTasks(tasks, sortMode, statusFilter, nowInput) {
+    var now = nowInput || new Date();
+    var enriched = tasks.map(function (t) {
+      return scoreTask(t, tasks, now);
+    });
+
+    var filtered = enriched.filter(function (item) {
+      if (statusFilter === "active") return !item.task.done;
+      if (statusFilter === "done") return !!item.task.done;
+      return true;
+    });
+
+    filtered.sort(function (a, b) {
+      if (a.task.done !== b.task.done) return a.task.done ? 1 : -1;
+      if (sortMode === "deadline") return a.msLeft - b.msLeft;
+      if (sortMode === "workload") return b.remainingHours - a.remainingHours || b.score - a.score;
+      if (sortMode === "quick") return a.remainingHours - b.remainingHours || b.score - a.score;
+      return b.score - a.score || a.msLeft - b.msLeft;
+    });
+
+    return filtered;
+  }
+
+  function computeWorkloadForecast(tasks, nowInput) {
+    var now = nowInput ? new Date(nowInput.getTime()) : new Date();
+    var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    var buckets = [];
+    for (var i = 0; i < 7; i++) {
+      var d = S.addDays(todayStart, i);
+      buckets.push({
+        date: d,
+        label: i === 0 ? "Today" : (i === 1 ? "Tmrw" : dayNames[d.getDay()]),
+        hours: 0
+      });
+    }
+
+    tasks.forEach(function (t) {
+      if (t.done) return;
+      var info = scoreTask(t, tasks, now);
+      var dl = new Date(t.deadline);
+      var dlDay = isNaN(dl.getTime()) ? todayStart : new Date(dl.getFullYear(), dl.getMonth(), dl.getDate());
+      var spanDays = Math.round((dlDay - todayStart) / 86400000) + 1;
+      if (spanDays <= 1) {
+        buckets[0].hours += info.remainingHours;
+      } else {
+        var perDay = info.remainingHours / spanDays;
+        var fillDays = Math.min(7, spanDays);
+        for (var j = 0; j < fillDays; j++) {
+          buckets[j].hours += perDay;
+        }
+      }
+    });
+
+    var crunchDays = [];
+    buckets.forEach(function (b) {
+      b.hours = Math.round(b.hours * 10) / 10;
+      b.isCrunch = b.hours >= 5;
+      if (b.isCrunch) crunchDays.push(b.label + " (" + b.hours + "h)");
+    });
+
+    return { days: buckets, crunchDays: crunchDays };
+  }
+
+  function parseHHMM(str) {
+    var parts = String(str || "09:00").split(":");
+    return (Number(parts[0]) || 0) * 60 + (Number(parts[1]) || 0);
+  }
+
+  function formatMinsToTime(mins) {
+    var h = Math.floor(mins / 60);
+    var m = mins % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+  }
+
+  function buildDailyStudySchedule(state, nowInput) {
+    var now = nowInput ? new Date(nowInput.getTime()) : new Date();
+    var jsDay = now.getDay(); // 0=Sun..6=Sat
+    var timetableDay = jsDay === 0 ? 7 : jsDay;
+
+    var startMin = (Number(state.settings.studyStartHour) || 8) * 60;
+    var endMin = (Number(state.settings.studyEndHour) || 22) * 60;
+
+    // If current time today is already past startMin, start scheduling from next 30-min mark (capped so preview still shows)
+    var nowMins = now.getHours() * 60 + now.getMinutes();
+    var roundedNow = Math.ceil(nowMins / 30) * 30;
+    var effectiveStart = Math.max(startMin, roundedNow);
+    if (effectiveStart >= endMin - 60) {
+      // Late night: preview tomorrow's full study plan starting at studyStartHour
+      effectiveStart = startMin;
+    }
+
+    // Collect today's class blocks from timetable
+    var classes = (state.timetable || [])
+      .filter(function (c) { return Number(c.day) === timetableDay; })
+      .map(function (c) {
+        return {
+          kind: "class",
+          title: c.course,
+          meta: c.room || "Class",
+          start: parseHHMM(c.startTime),
+          end: parseHHMM(c.endTime)
+        };
+      })
+      .sort(function (a, b) { return a.start - b.start; });
+
+    // Build free intervals between effectiveStart and endMin around classes
+    var freeSlots = [];
+    var cursor = effectiveStart;
+    classes.forEach(function (cls) {
+      if (cls.end <= cursor) return;
+      if (cls.start > cursor) {
+        freeSlots.push({ start: cursor, end: Math.min(endMin, cls.start) });
+      }
+      cursor = Math.max(cursor, cls.end + 15);
+    });
+    if (cursor < endMin) {
+      freeSlots.push({ start: cursor, end: endMin });
+    }
+
+    // Pick prioritized unblocked tasks
+    var queue = prioritizeTasks(state.tasks, "smart", "active", now)
+      .filter(function (item) { return !item.isBlocked; })
+      .map(function (item) {
+        return {
+          id: item.task.id,
+          title: item.task.title,
+          course: item.task.course,
+          tier: item.tier,
+          minsLeft: Math.round(item.remainingHours * 60)
+        };
+      });
+
+    var studyBlocks = [];
+    var taskIdx = 0;
+    for (var s = 0; s < freeSlots.length && taskIdx < queue.length; s++) {
+      var slotCursor = freeSlots[s].start;
+      while (slotCursor + 30 <= freeSlots[s].end && taskIdx < queue.length && studyBlocks.length < 5) {
+        var taskItem = queue[taskIdx];
+        var alloc = Math.min(90, freeSlots[s].end - slotCursor, Math.max(30, taskItem.minsLeft));
+        studyBlocks.push({
+          kind: "study",
+          taskId: taskItem.id,
+          title: taskItem.title,
+          meta: (taskItem.course ? taskItem.course + " · " : "") + Math.round(alloc) + "m focus",
+          tier: taskItem.tier,
+          start: slotCursor,
+          end: slotCursor + alloc,
+          startLabel: formatMinsToTime(slotCursor),
+          endLabel: formatMinsToTime(slotCursor + alloc)
+        });
+        taskItem.minsLeft -= alloc;
+        slotCursor += alloc + 15; // 15m break
+        if (taskItem.minsLeft <= 15) taskIdx += 1;
+        else taskIdx += 1; // rotate top priorities so multiple deadlines progress
+      }
+    }
+
+    var combinedTimeline = classes.map(function (c) {
+      return Object.assign({}, c, {
+        startLabel: formatMinsToTime(c.start),
+        endLabel: formatMinsToTime(c.end)
+      });
+    }).concat(studyBlocks).sort(function (a, b) { return a.start - b.start; });
+
+    return {
+      studyBlocks: studyBlocks,
+      timeline: combinedTimeline
+    };
+  }
+
+  function generateSubtasksForTask(task) {
+    var low = (task.title + " " + (task.notes || "")).toLowerCase();
+    var titles;
+    if (task.isExam || /\b(exam|midterm|quiz|test)\b/.test(low)) {
+      titles = [
+        "List syllabus topics & weightage",
+        "Review core formulas and lecture notes",
+        "Solve 1 full set of practice problems",
+        "Drill weak areas & timed mock quiz"
+      ];
+    } else if (/\b(lab|code|program|implement|project|app)\b/.test(low)) {
+      titles = [
+        "Read specification & set up workspace",
+        "Implement core logic / prototype",
+        "Test edge cases & debug output",
+        "Write documentation / summary & submit"
+      ];
+    } else {
+      titles = [
+        "Gather references & outline structure",
+        "Complete first draft / main body",
+        "Review requirements & polish details"
+      ];
+    }
+    return titles.map(function (title) {
+      return { id: S.uid("sub"), title: title, done: false };
+    });
+  }
+
+  function getNextRecurrenceDeadline(deadlineStr, recurrence) {
+    var dt = new Date(deadlineStr);
+    if (isNaN(dt.getTime())) dt = new Date();
+    var days = recurrence === "daily" ? 1 : (recurrence === "biweekly" ? 14 : 7);
+    return S.toDateTimeLocal(S.addDays(dt, days));
+  }
+
+  function exportTasksToICS(state) {
+    function toICSStamp(dt) {
+      var d = new Date(dt);
+      if (isNaN(d.getTime())) d = new Date();
+      return d.getUTCFullYear() +
+        String(d.getUTCMonth() + 1).padStart(2, "0") +
+        String(d.getUTCDate()).padStart(2, "0") + "T" +
+        String(d.getUTCHours()).padStart(2, "0") +
+        String(d.getUTCMinutes()).padStart(2, "0") + "00Z";
+    }
+
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//CampusFlow//Student Planner//EN",
+      "CALSCALE:GREGORIAN"
+    ];
+
+    state.tasks.filter(function (t) { return !t.done && t.deadline; }).forEach(function (t) {
+      var start = new Date(t.deadline);
+      var end = new Date(start.getTime() + 3600000);
+      lines.push("BEGIN:VEVENT");
+      lines.push("UID:" + t.id + "@campusflow");
+      lines.push("DTSTAMP:" + toICSStamp(new Date()));
+      lines.push("DTSTART:" + toICSStamp(start));
+      lines.push("DTEND:" + toICSStamp(end));
+      lines.push("SUMMARY:" + (t.isExam ? "[EXAM] " : "") + (t.course ? "[" + t.course + "] " : "") + t.title);
+      lines.push("DESCRIPTION:Estimated " + t.estimatedHours + "h. " + (t.notes || ""));
+      lines.push("END:VEVENT");
+    });
+
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+
+  global.CampusFlow.Prioritizer = {
+    scoreTask: scoreTask,
+    prioritizeTasks: prioritizeTasks,
+    computeWorkloadForecast: computeWorkloadForecast,
+    buildDailyStudySchedule: buildDailyStudySchedule,
+    generateSubtasksForTask: generateSubtasksForTask,
+    getNextRecurrenceDeadline: getNextRecurrenceDeadline,
+    exportTasksToICS: exportTasksToICS
+  };
+})(window);
+</script>
+<script>(function (global) {
+  "use strict";
+
+  var S = global.CampusFlow.Storage;
+
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function renderComparisonChart(container, report, mode, currency) {
+    if (!container) return;
+    var labels = [];
+    var currentVals = [];
+    var prevVals = [];
+    var curLabel = mode === "monthly" ? "This Month" : "This Week";
+    var prevLabel = mode === "monthly" ? "Last Month" : "Last Week";
+
+    if (mode === "weekly") {
+      labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      currentVals = report.thisWeek.dailyTotals;
+      prevVals = report.prevWeek.dailyTotals;
+    } else {
+      var cats = S.CATEGORIES.map(function (c) {
+        return {
+          label: c.label.split(" ")[0],
+          cur: report.thisMonth.byCategory[c.id] || 0,
+          prev: report.prevMonth.byCategory[c.id] || 0
+        };
+      }).filter(function (x) { return x.cur > 0 || x.prev > 0; });
+
+      cats.sort(function (a, b) { return (b.cur + b.prev) - (a.cur + a.prev); });
+      cats = cats.slice(0, 6);
+      if (cats.length === 0) {
+        container.innerHTML = '<div class="empty-state">No expenses logged for this or last month yet.</div>';
+        return;
+      }
+      cats.forEach(function (c) {
+        labels.push(c.label);
+        currentVals.push(c.cur);
+        prevVals.push(c.prev);
+      });
+    }
+
+    var maxVal = Math.max(10, Math.max.apply(null, currentVals.concat(prevVals)));
+    var w = 520;
+    var h = 210;
+    var padL = 48;
+    var padR = 14;
+    var padT = 16;
+    var padB = 28;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+    var groupW = plotW / labels.length;
+    var barW = Math.min(20, groupW * 0.32);
+
+    var svg = [];
+    svg.push('<div class="chart-legend">' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:#4f46e5"></span>' + curLabel + '</span>' +
+      '<span class="legend-item"><span class="legend-swatch" style="background:#94a3b8"></span>' + prevLabel + '</span>' +
+      '</div>');
+    svg.push('<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block">');
+
+    // Grid lines
+    for (var g = 0; g <= 3; g++) {
+      var val = (maxVal / 3) * g;
+      var y = padT + plotH - (plotH * (g / 3));
+      svg.push('<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)" stroke-dasharray="3 3" />');
+      svg.push('<text x="' + (padL - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="var(--text-muted)">' + Math.round(val) + '</text>');
+    }
+
+    for (var i = 0; i < labels.length; i++) {
+      var cx = padL + groupW * i + groupW / 2;
+      var curH = (currentVals[i] / maxVal) * plotH;
+      var prevH = (prevVals[i] / maxVal) * plotH;
+
+      var prevX = cx - barW - 2;
+      var prevY = padT + plotH - prevH;
+      var curX = cx + 2;
+      var curY = padT + plotH - curH;
+
+      svg.push('<rect x="' + prevX.toFixed(1) + '" y="' + prevY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, prevH).toFixed(1) + '" rx="4" fill="#94a3b8" opacity="0.65"><title>' +
+        escapeXml(labels[i] + " (" + prevLabel + "): " + S.formatMoney(prevVals[i], currency)) + '</title></rect>');
+
+      svg.push('<rect x="' + curX.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, curH).toFixed(1) + '" rx="4" fill="#4f46e5"><title>' +
+        escapeXml(labels[i] + " (" + curLabel + "): " + S.formatMoney(currentVals[i], currency)) + '</title></rect>');
+
+      svg.push('<text x="' + cx.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="11" fill="var(--text-muted)">' + escapeXml(labels[i]) + '</text>');
+    }
+
+    svg.push('</svg>');
+    container.innerHTML = svg.join("");
+  }
+
+  function renderSixWeekTrendChart(container, sixWeeks, currency) {
+    if (!container) return;
+    var vals = sixWeeks.map(function (w) { return w.total; });
+    var maxVal = Math.max(10, Math.max.apply(null, vals));
+    var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+    var avg = sum / Math.max(1, vals.length);
+
+    var w = 520;
+    var h = 165;
+    var padL = 48;
+    var padR = 16;
+    var padT = 16;
+    var padB = 28;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+    var stepX = plotW / Math.max(1, sixWeeks.length - 1);
+
+    var pts = [];
+    for (var i = 0; i < sixWeeks.length; i++) {
+      var x = padL + stepX * i;
+      var y = padT + plotH - (sixWeeks[i].total / maxVal) * plotH;
+      pts.push({ x: x, y: y, data: sixWeeks[i] });
+    }
+
+    var polyLine = pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+    var areaPts = padL + "," + (padT + plotH) + " " + polyLine + " " + (padL + plotW) + "," + (padT + plotH);
+    var avgY = padT + plotH - (avg / maxVal) * plotH;
+
+    var svg = [];
+    svg.push('<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block">');
+    svg.push('<defs><linearGradient id="cfAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#4f46e5" stop-opacity="0.28"/>' +
+      '<stop offset="100%" stop-color="#4f46e5" stop-opacity="0.02"/></linearGradient></defs>');
+
+    // Average line
+    svg.push('<line x1="' + padL + '" y1="' + avgY.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + avgY.toFixed(1) + '" stroke="#10b981" stroke-dasharray="4 4" stroke-width="1.3"/>');
+    svg.push('<text x="' + (w - padR) + '" y="' + (avgY - 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#10b981">6-wk avg: ' + escapeXml(S.formatMoney(Math.round(avg), currency)) + '</text>');
+
+    // Y axis max & mid
+    svg.push('<text x="' + (padL - 6) + '" y="' + (padT + 8) + '" text-anchor="end" font-size="10" fill="var(--text-muted)">' + Math.round(maxVal) + '</text>');
+    svg.push('<text x="' + (padL - 6) + '" y="' + (padT + plotH) + '" text-anchor="end" font-size="10" fill="var(--text-muted)">0</text>');
+
+    svg.push('<polygon points="' + areaPts + '" fill="url(#cfAreaGrad)" />');
+    svg.push('<polyline fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="' + polyLine + '" />');
+
+    pts.forEach(function (p, idx) {
+      var isLast = idx === pts.length - 1;
+      svg.push('<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (isLast ? 5 : 4) + '" fill="' + (isLast ? "#06b6d4" : "#4f46e5") + '" stroke="var(--surface)" stroke-width="1.5">' +
+        '<title>' + escapeXml(p.data.label + ": " + S.formatMoney(p.data.total, currency)) + '</title></circle>');
+      svg.push('<text x="' + p.x.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">' + escapeXml(p.data.label) + '</text>');
+    });
+
+    svg.push('</svg>');
+    container.innerHTML = svg.join("");
+  }
+
+  function renderWorkloadChart(container, days) {
+    if (!container) return;
+    var maxHrs = 6;
+    days.forEach(function (d) {
+      if (d.hours > maxHrs) maxHrs = Math.ceil(d.hours + 1);
+    });
+
+    var w = 480;
+    var h = 165;
+    var padL = 34;
+    var padR = 12;
+    var padT = 18;
+    var padB = 26;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+    var colW = plotW / days.length;
+    var barW = Math.min(34, colW * 0.56);
+
+    var limitY = padT + plotH - (5 / maxHrs) * plotH;
+
+    var svg = [];
+    svg.push('<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block">');
+    svg.push('<line x1="' + padL + '" y1="' + limitY.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + limitY.toFixed(1) + '" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.3"/>');
+    svg.push('<text x="' + (w - padR) + '" y="' + (limitY - 4).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#f59e0b">5h/day crunch line</text>');
+
+    for (var i = 0; i < days.length; i++) {
+      var d = days[i];
+      var cx = padL + colW * i + colW / 2;
+      var bh = (d.hours / maxHrs) * plotH;
+      var bx = cx - barW / 2;
+      var by = padT + plotH - bh;
+      var fill = d.hours >= 5 ? "#ef4444" : (d.hours >= 3 ? "#f59e0b" : "#4f46e5");
+
+      svg.push('<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="5" fill="' + fill + '" opacity="0.9">' +
+        '<title>' + escapeXml(d.label + ": " + d.hours + "h estimated") + '</title></rect>');
+
+      if (d.hours > 0) {
+        svg.push('<text x="' + cx.toFixed(1) + '" y="' + Math.max(12, by - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">' + d.hours + 'h</text>');
+      }
+      svg.push('<text x="' + cx.toFixed(1) + '" y="' + (h - 7) + '" text-anchor="middle" font-size="11" fill="var(--text-muted)">' + escapeXml(d.label) + '</text>');
+    }
+
+    svg.push('</svg>');
+    container.innerHTML = svg.join("");
+  }
+
+  global.CampusFlow.Charts = {
+    renderComparisonChart: renderComparisonChart,
+    renderSixWeekTrendChart: renderSixWeekTrendChart,
+    renderWorkloadChart: renderWorkloadChart
+  };
+})(window);
+</script>
+<script>(function (global) {
+  "use strict";
+
+  var MODES = {
+    focus: { label: "Focus Session", seconds: 25 * 60, color: "#4f46e5" },
+    short: { label: "Short Break", seconds: 5 * 60, color: "#10b981" },
+    long: { label: "Long Break", seconds: 15 * 60, color: "#06b6d4" }
+  };
+
+  var RING_CIRCUMFERENCE = 2 * Math.PI * 78; // ~490.09
+
+  function playChime() {
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      var ctx = new AudioCtx();
+      var notes = [523.25, 659.25, 783.99];
+      notes.forEach(function (freq, idx) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        var t = ctx.currentTime + idx * 0.14;
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.14, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.46);
+      });
+    } catch (e) {
+      // Ignore if audio context blocked
+    }
+  }
+
+  function createTimer(onCompleteFocus, onTickUpdate) {
+    var mode = "focus";
+    var totalSeconds = MODES.focus.seconds;
+    var remainingSeconds = totalSeconds;
+    var running = false;
+    var intervalId = null;
+    var linkedTaskId = null;
+
+    function formatMMSS(sec) {
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    function notifyUI() {
+      if (typeof onTickUpdate === "function") {
+        onTickUpdate({
+          mode: mode,
+          label: MODES[mode].label,
+          color: MODES[mode].color,
+          totalSeconds: totalSeconds,
+          remainingSeconds: remainingSeconds,
+          formatted: formatMMSS(remainingSeconds),
+          running: running,
+          linkedTaskId: linkedTaskId,
+          dashOffset: RING_CIRCUMFERENCE * (1 - remainingSeconds / Math.max(1, totalSeconds)),
+          circumference: RING_CIRCUMFERENCE
+        });
+      }
+    }
+
+    function stopInterval() {
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+      running = false;
+    }
+
+    function setMode(newMode) {
+      if (!MODES[newMode]) return;
+      stopInterval();
+      mode = newMode;
+      totalSeconds = MODES[mode].seconds;
+      remainingSeconds = totalSeconds;
+      notifyUI();
+    }
+
+    function setLinkedTask(taskId) {
+      linkedTaskId = taskId || null;
+      notifyUI();
+    }
+
+    function completeNow(manual) {
+      var elapsedMins = Math.max(1, Math.round((totalSeconds - remainingSeconds) / 60));
+      if (!manual) {
+        elapsedMins = Math.round(totalSeconds / 60);
+        playChime();
+      }
+      var completedMode = mode;
+      var targetTaskId = linkedTaskId;
+      stopInterval();
+      remainingSeconds = totalSeconds;
+      notifyUI();
+      if (completedMode === "focus" && typeof onCompleteFocus === "function") {
+        onCompleteFocus(elapsedMins, targetTaskId);
+      }
+    }
+
+    function toggle() {
+      if (running) {
+        stopInterval();
+        notifyUI();
+        return;
+      }
+      running = true;
+      intervalId = setInterval(function () {
+        remainingSeconds -= 1;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          completeNow(false);
+        } else {
+          notifyUI();
+        }
+      }, 1000);
+      notifyUI();
+    }
+
+    function reset() {
+      stopInterval();
+      remainingSeconds = totalSeconds;
+      notifyUI();
+    }
+
+    return {
+      setMode: setMode,
+      setLinkedTask: setLinkedTask,
+      toggle: toggle,
+      reset: reset,
+      completeNow: function () { completeNow(true); },
+      getState: function () {
+        return {
+          mode: mode,
+          running: running,
+          linkedTaskId: linkedTaskId,
+          formatted: formatMMSS(remainingSeconds),
+          label: MODES[mode].label
+        };
+      },
+      init: notifyUI
+    };
+  }
+
+  global.CampusFlow.Timer = {
+    createTimer: createTimer
+  };
+})(window);
+</script>
+<script>(function (global) {
+  "use strict";
+
+  var CF = global.CampusFlow;
+  var S = CF.Storage;
+  var Analytics = CF.Analytics;
+  var Prioritizer = CF.Prioritizer;
+  var Charts = CF.Charts;
+
+  var state = S.loadState();
+  var activeTab = "expenditure";
+  var reportMode = "weekly";
+  var timer = null;
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg) {
+    var box = $("toast-container");
+    if (!box) return;
+    var el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 2800);
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+    $("theme-toggle").innerHTML = theme === "dark" ? "&#9728;&#65039;" : "&#127769;";
+  }
+
+  function syncCurrencySymbols() {
+    var cur = S.CURRENCIES[state.settings.currency] || S.CURRENCIES.INR;
+    $("currency-select").value = cur.code;
+    var syms = document.querySelectorAll(".currency-symbol");
+    for (var i = 0; i < syms.length; i++) {
+      syms[i].textContent = cur.symbol;
+    }
+  }
+
+  function persistAndRender() {
+    S.saveState(state);
+    renderAll();
+  }
+
+  function switchTab(tabName) {
+    activeTab = tabName;
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var isTarget = btns[i].getAttribute("data-tab") === tabName;
+      btns[i].classList.toggle("active", isTarget);
+      btns[i].setAttribute("aria-selected", isTarget ? "true" : "false");
+    }
+    var panels = document.querySelectorAll(".tab-panel");
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].classList.toggle("active", panels[j].id === "tab-" + tabName);
+    }
+    updateGlobalTimerPill();
+  }
+
+  function populateCategorySelects() {
+    var formSel = $("expense-category");
+    var filterSel = $("expense-filter-cat");
+    formSel.innerHTML = "";
+    filterSel.innerHTML = '<option value="all">All Categories</option>';
+    S.CATEGORIES.forEach(function (c) {
+      var opt1 = document.createElement("option");
+      opt1.value = c.id;
+      opt1.textContent = c.label;
+      formSel.appendChild(opt1);
+
+      var opt2 = document.createElement("option");
+      opt2.value = c.id;
+      opt2.textContent = c.label;
+      filterSel.appendChild(opt2);
+    });
+  }
+
+  // ================= EXPENDITURE RENDERING =================
+  function renderExpenditure(report) {
+    var cur = state.settings.currency;
+
+    // 1. Alerts banner & nav badge
+    var alertContainer = $("spending-alerts-container");
+    var badge = $("budget-alert-badge");
+    if (report.alerts.length > 0) {
+      badge.textContent = String(report.alerts.length);
+      badge.classList.remove("hidden");
+      alertContainer.innerHTML = report.alerts.map(function (a) {
+        return '<div class="alert-banner ' + a.level + '">' +
+          '<div><strong>' + esc(a.title) + ':</strong> ' + esc(a.message) + '</div>' +
+          '<button class="btn btn-xs btn-ghost" data-jump-tab="goals">Adjust Caps</button>' +
+          '</div>';
+      }).join("");
+    } else {
+      badge.classList.add("hidden");
+      alertContainer.innerHTML = "";
+    }
+
+    // 2. KPI Cards
+    var wkDeltaClass = report.weekDelta > 0 ? "delta-up" : (report.weekDelta < 0 ? "delta-down" : "delta-neutral");
+    var wkArrow = report.weekDelta > 0 ? "&#9650;" : (report.weekDelta < 0 ? "&#9660;" : "&bull;");
+    var moDeltaClass = report.monthDelta > 0 ? "delta-up" : (report.monthDelta < 0 ? "delta-down" : "delta-neutral");
+    var moArrow = report.monthDelta > 0 ? "&#9650;" : (report.monthDelta < 0 ? "&#9660;" : "&bull;");
+
+    var overallCap = Number(state.budgets.overallMonthly) || 0;
+    var remainingBudget = overallCap - report.thisMonth.total;
+    var budgetPct = overallCap > 0 ? Math.round((report.thisMonth.total / overallCap) * 100) : 0;
+
+    $("expense-kpis").innerHTML =
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">This Week</div>' +
+        '<div class="kpi-value">' + esc(S.formatMoney(report.thisWeek.total, cur)) + '</div>' +
+        '<div class="kpi-meta"><span class="' + wkDeltaClass + '">' + wkArrow + ' ' + Math.abs(Math.round(report.weekPctChange)) + '%</span> vs last week (' + esc(S.formatMoney(report.prevWeek.total, cur)) + ')</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">This Month</div>' +
+        '<div class="kpi-value">' + esc(S.formatMoney(report.thisMonth.total, cur)) + '</div>' +
+        '<div class="kpi-meta"><span class="' + moDeltaClass + '">' + moArrow + ' ' + Math.abs(Math.round(report.monthPctChange)) + '%</span> vs last month (' + esc(S.formatMoney(report.prevMonth.total, cur)) + ')</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">Projected Month-End</div>' +
+        '<div class="kpi-value">' + esc(S.formatMoney(Math.round(report.projectedMonthTotal), cur)) + '</div>' +
+        '<div class="kpi-meta">Daily avg: ' + esc(S.formatMoney(Math.round(report.dailyAvg), cur)) + '/day</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">Monthly Budget Left</div>' +
+        '<div class="kpi-value" style="color:' + (remainingBudget < 0 ? 'var(--danger)' : 'inherit') + '">' +
+          (overallCap > 0 ? esc(S.formatMoney(remainingBudget, cur)) : "No Cap") +
+        '</div>' +
+        '<div class="kpi-meta">' + (overallCap > 0 ? (budgetPct + "% of " + esc(S.formatMoney(overallCap, cur)) + " used") : "Set a cap in Budgets & Goals") + '</div>' +
+      '</div>';
+
+    // 3. Report Charts & Category Breakdown
+    $("report-period-subtitle").textContent = reportMode === "weekly"
+      ? "Comparing this week (Mon-Sun) against last week"
+      : "Comparing this calendar month against last month";
+
+    Charts.renderComparisonChart($("comparison-chart-box"), report, reportMode, cur);
+    Charts.renderSixWeekTrendChart($("trend-chart-box"), report.sixWeeks, cur);
+
+    var trendPill = $("trend-pill");
+    if (report.weekPctChange >= 10) {
+      trendPill.textContent = "Trending Up (+" + Math.round(report.weekPctChange) + "%)";
+    } else if (report.weekPctChange <= -10) {
+      trendPill.textContent = "Trending Down (" + Math.round(report.weekPctChange) + "%)";
+    } else {
+      trendPill.textContent = "Steady Pace";
+    }
+
+    var compRows = Analytics.buildCategoryComparison(report, reportMode);
+    var compBox = $("category-comparison-list");
+    if (compRows.length === 0) {
+      compBox.innerHTML = '<div class="empty-state">No spending recorded for this period yet.</div>';
+    } else {
+      var maxCat = Math.max(1, compRows[0].current);
+      compBox.innerHTML = compRows.map(function (r) {
+        var deltaText = r.delta > 0
+          ? '<span class="delta-up">+' + esc(S.formatMoney(r.delta, cur)) + ' (' + Math.round(r.pctChange) + '%)</span>'
+          : (r.delta < 0
+            ? '<span class="delta-down">' + esc(S.formatMoney(r.delta, cur)) + ' (' + Math.round(r.pctChange) + '%)</span>'
+            : '<span class="delta-neutral">Same as prev</span>');
+        var widthPct = Math.round((r.current / maxCat) * 100);
+        return '<div class="cat-bar-item">' +
+          '<div class="cat-bar-top">' +
+            '<span class="cat-bar-name"><span class="cat-dot" style="background:' + r.category.color + '"></span>' + esc(r.category.label) + '</span>' +
+            '<span class="cat-bar-nums"><strong>' + esc(S.formatMoney(r.current, cur)) + '</strong> &middot; ' + deltaText + '</span>' +
+          '</div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + widthPct + '%;background:' + r.category.color + '"></div></div>' +
+        '</div>';
+      }).join("");
+    }
+
+    // 4. Smart Insights
+    var insights = Analytics.generateInsights(state, report, reportMode);
+    $("spending-insights-list").innerHTML = insights.map(function (ins) {
+      return '<div class="insight-item ' + ins.type + '">' +
+        '<div class="insight-title">' + esc(ins.title) + '</div>' +
+        '<div class="insight-body">' + esc(ins.body) + '</div>' +
+        '<div class="insight-action">Tip: ' + esc(ins.action) + '</div>' +
+      '</div>';
+    }).join("");
+
+    // 5. Filtered Expense List
+    renderExpenseList();
+  }
+
+  function renderExpenseList() {
+    var search = ($("expense-search").value || "").trim().toLowerCase();
+    var catFilter = $("expense-filter-cat").value;
+    var rangeFilter = $("expense-filter-range").value;
+    var cur = state.settings.currency;
+
+    var now = new Date();
+    var thisMonStr = S.toISODate(S.startOfWeekMonday(now));
+    var thisMonthStr = S.toISODate(S.startOfMonth(now));
+    var last30Str = S.toISODate(S.addDays(now, -30));
+
+    var filtered = state.expenses.filter(function (e) {
+      if (catFilter !== "all" && e.category !== catFilter) return false;
+      if (rangeFilter === "this-week" && e.date < thisMonStr) return false;
+      if (rangeFilter === "this-month" && e.date < thisMonthStr) return false;
+      if (rangeFilter === "last-30" && e.date < last30Str) return false;
+      if (search) {
+        var hay = (e.title + " " + (e.note || "") + " " + S.getCategory(e.category).label).toLowerCase();
+        if (hay.indexOf(search) === -1) return false;
+      }
+      return true;
+    }).slice().sort(function (a, b) {
+      return b.date.localeCompare(a.date);
+    });
+
+    var listEl = $("expense-list");
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">No matching expenses found. Add an expense above!</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(function (e) {
+      var cat = S.getCategory(e.category);
+      var tag = e.essential === false ? " &middot; Discretionary" : "";
+      var note = e.note ? " &middot; " + esc(e.note) : "";
+      return '<div class="list-row">' +
+        '<div class="list-row-left">' +
+          '<span class="cat-dot" style="background:' + cat.color + '"></span>' +
+          '<div style="min-width:0">' +
+            '<div class="row-title">' + esc(e.title) + '</div>' +
+            '<div class="row-meta">' + esc(cat.label) + ' &middot; ' + esc(e.date) + note + tag + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="list-row-right">' +
+          '<span class="amount-text">' + esc(S.formatMoney(e.amount, cur)) + '</span>' +
+          '<div class="row-actions">' +
+            '<button class="row-action-btn" data-edit-expense="' + esc(e.id) + '" title="Edit">&#9998;</button>' +
+            '<button class="row-action-btn delete" data-del-expense="' + esc(e.id) + '" title="Delete">&#10005;</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  // ================= TASKS & FOCUS RENDERING =================
+  function renderTasks() {
+    var sortMode = $("task-sort").value;
+    var statusFilter = $("task-filter-status").value;
+    var allScored = Prioritizer.prioritizeTasks(state.tasks, "smart", "active");
+    var urgentCount = allScored.filter(function (i) { return i.tier === "critical" || i.tier === "high"; }).length;
+    var remainingHrs = allScored.reduce(function (acc, i) { return acc + i.remainingHours; }, 0);
+
+    var dueBadge = $("tasks-due-badge");
+    if (urgentCount > 0) {
+      dueBadge.textContent = String(urgentCount);
+      dueBadge.classList.remove("hidden");
+    } else {
+      dueBadge.classList.add("hidden");
+    }
+
+    var completedCount = state.tasks.filter(function (t) { return t.done; }).length;
+
+    $("task-kpis").innerHTML =
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">Active Tasks</div>' +
+        '<div class="kpi-value">' + allScored.length + '</div>' +
+        '<div class="kpi-meta">' + completedCount + ' completed total</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">Critical &amp; High Priority</div>' +
+        '<div class="kpi-value" style="color:' + (urgentCount > 0 ? 'var(--danger)' : 'var(--success)') + '">' + urgentCount + '</div>' +
+        '<div class="kpi-meta">Based on deadline &amp; hours needed</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">Remaining Workload</div>' +
+        '<div class="kpi-value">' + remainingHrs.toFixed(1) + 'h</div>' +
+        '<div class="kpi-meta">Across active assignments</div>' +
+      '</div>' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-label">Today\'s Study Focus</div>' +
+        '<div class="kpi-value">' + state.focusLog.minutes + 'm</div>' +
+        '<div class="kpi-meta">' + state.focusLog.sessions + ' Pomodoro session' + (state.focusLog.sessions === 1 ? '' : 's') + '</div>' +
+      '</div>';
+
+    var items = Prioritizer.prioritizeTasks(state.tasks, sortMode, statusFilter);
+    var listEl = $("task-list");
+    if (items.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">No tasks in this view. Add an assignment or exam above!</div>';
+    } else {
+      var activeTimerTaskId = timer ? timer.getState().linkedTaskId : null;
+      listEl.innerHTML = items.map(function (item) {
+        var t = item.task;
+        var tierLabel = item.tier.charAt(0).toUpperCase() + item.tier.slice(1);
+        var isFocused = activeTimerTaskId === t.id;
+        var loggedHrs = ((Number(t.loggedMinutes) || 0) / 60).toFixed(1);
+        var dlDisplay = t.deadline ? t.deadline.replace("T", " ") : "No deadline";
+        return '<div class="task-card tier-' + item.tier + (t.done ? ' is-done' : '') + '">' +
+          '<div class="task-top">' +
+            '<div class="task-check-wrap">' +
+              '<input type="checkbox" class="task-checkbox" data-toggle-task="' + esc(t.id) + '" ' + (t.done ? 'checked' : '') + ' />' +
+              '<div>' +
+                '<div class="task-title">' + esc(t.title) + '</div>' +
+                (t.notes ? '<div class="row-meta">' + esc(t.notes) + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="task-badges">' +
+              (t.course ? '<span class="badge badge-course">' + esc(t.course) + '</span>' : '') +
+              (!t.done ? '<span class="badge badge-' + item.tier + '">' + tierLabel + ' &middot; ' + item.score + '</span>' : '<span class="badge badge-low">Done</span>') +
+            '</div>' +
+          '</div>' +
+          '<div class="task-bottom">' +
+            '<div class="task-meta-group">' +
+              '<span>&#128197; ' + esc(item.timeLeftLabel) + ' (' + esc(dlDisplay) + ')</span>' +
+              '<span>&#9201; ' + item.remainingHours.toFixed(1) + 'h left (' + loggedHrs + 'h logged)</span>' +
+              '<span>&#9889; ' + esc(item.reason) + '</span>' +
+            '</div>' +
+            '<div class="row-actions">' +
+              (!t.done ? '<button class="btn btn-xs ' + (isFocused ? 'btn-primary' : 'btn-ghost') + '" data-focus-task="' + esc(t.id) + '">' + (isFocused ? 'Focused' : 'Focus') + '</button>' : '') +
+              '<button class="row-action-btn" data-edit-task="' + esc(t.id) + '" title="Edit">&#9998;</button>' +
+              '<button class="row-action-btn delete" data-del-task="' + esc(t.id) + '" title="Delete">&#10005;</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    // 7-day workload chart
+    var forecast = Prioritizer.computeWorkloadForecast(state.tasks);
+    Charts.renderWorkloadChart($("workload-chart-box"), forecast.days);
+    var adviceEl = $("workload-advice");
+    if (forecast.crunchDays.length > 0) {
+      adviceEl.innerHTML = '<strong>Crunch alert:</strong> Heavy workload expected on <strong>' +
+        esc(forecast.crunchDays.join(", ")) + '</strong>. Start the top-scored task early today to flatten the spike.';
+    } else if (allScored.length === 0) {
+      adviceEl.textContent = "All caught up! Add upcoming assignments to visualize your weekly study load.";
+    } else {
+      adviceEl.textContent = "Your 7-day workload is balanced under 5h/day. Stick to 1-2 focus blocks per day to stay ahead.";
+    }
+
+    $("today-focus-mins").textContent = state.focusLog.minutes + " mins";
+    $("today-focus-sessions").textContent = String(state.focusLog.sessions);
+    refreshLinkedTaskLabel();
+  }
+
+  function refreshLinkedTaskLabel() {
+    if (!timer) return;
+    var tid = timer.getState().linkedTaskId;
+    var el = $("timer-linked-task");
+    if (!tid) {
+      el.textContent = "No task linked — click Focus on any task or start free study";
+      return;
+    }
+    var found = state.tasks.find(function (t) { return t.id === tid; });
+    el.textContent = found ? ("Linked: " + found.title) : "Free study session";
+  }
+
+  // ================= BUDGETS & GOALS RENDERING =================
+  function renderBudgetsAndGoals(report) {
+    var cur = state.settings.currency;
+    $("overall-budget-input").value = state.budgets.overallMonthly || 0;
+
+    $("budget-caps-list").innerHTML = S.CATEGORIES.map(function (cat) {
+      var cap = Number(state.budgets.categories[cat.id]) || 0;
+      var spent = report.thisMonth.byCategory[cat.id] || 0;
+      var pct = cap > 0 ? Math.min(100, Math.round((spent / cap) * 100)) : 0;
+      var barColor = (cap > 0 && spent >= cap) ? "var(--danger)" : ((cap > 0 && spent >= cap * 0.8) ? "var(--warning)" : cat.color);
+      return '<div class="budget-cap-row">' +
+        '<div class="budget-cap-top">' +
+          '<span class="cat-bar-name"><span class="cat-dot" style="background:' + cat.color + '"></span>' + esc(cat.label) + '</span>' +
+          '<div style="display:flex;align-items:center;gap:8px">' +
+            '<span class="cat-bar-nums">' + esc(S.formatMoney(spent, cur)) + ' spent</span>' +
+            '<input type="number" min="0" step="50" class="compact-input num-input" data-cap-input="' + cat.id + '" value="' + cap + '" />' +
+          '</div>' +
+        '</div>' +
+        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;background:' + barColor + '"></div></div>' +
+      '</div>';
+    }).join("");
+
+    var goalsEl = $("goals-list");
+    if (state.goals.length === 0) {
+      goalsEl.innerHTML = '<div class="empty-state">No savings goals yet. Create one above to track textbooks, gear, or trips!</div>';
+      return;
+    }
+
+    var today = new Date();
+    goalsEl.innerHTML = state.goals.map(function (g) {
+      var target = Math.max(1, Number(g.target) || 1);
+      var saved = Math.max(0, Number(g.saved) || 0);
+      var pct = Math.min(100, Math.round((saved / target) * 100));
+      var remaining = Math.max(0, target - saved);
+      var targetDt = S.parseLocalDate(g.targetDate);
+      var weeksLeft = Math.max(1, Math.ceil((targetDt - today) / (7 * 86400000)));
+      var perWeek = remaining > 0 ? Math.ceil(remaining / weeksLeft) : 0;
+
+      return '<div class="goal-card">' +
+        '<div class="goal-top">' +
+          '<div>' +
+            '<div class="row-title">' + esc(g.title) + '</div>' +
+            '<div class="row-meta">' + esc(S.formatMoney(saved, cur)) + ' / ' + esc(S.formatMoney(target, cur)) + ' (' + pct + '%) &middot; Target: ' + esc(g.targetDate) + '</div>' +
+          '</div>' +
+          '<button class="row-action-btn delete" data-del-goal="' + esc(g.id) + '" title="Delete goal">&#10005;</button>' +
+        '</div>' +
+        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;background:' + (pct >= 100 ? 'var(--success)' : 'var(--primary)') + '"></div></div>' +
+        '<div class="goal-actions">' +
+          '<span class="row-meta">' + (remaining > 0 ? ('Need ~' + esc(S.formatMoney(perWeek, cur)) + '/week (' + weeksLeft + 'w left)') : 'Goal reached!') + '</span>' +
+          '<div style="display:flex;gap:6px">' +
+            '<button class="btn btn-xs btn-ghost" data-add-goal="' + esc(g.id) + '" data-amt="100">+100</button>' +
+            '<button class="btn btn-xs btn-ghost" data-add-goal="' + esc(g.id) + '" data-amt="500">+500</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function updateGlobalTimerPill() {
+    if (!timer) return;
+    var tState = timer.getState();
+    var pill = $("global-timer-pill");
+    if (tState.running && activeTab !== "tasks") {
+      pill.classList.remove("hidden");
+      $("global-timer-text").textContent = tState.label + ": " + tState.formatted;
+    } else {
+      pill.classList.add("hidden");
+    }
+  }
+
+  function renderAll() {
+    applyTheme(state.settings.theme);
+    syncCurrencySymbols();
+    var report = Analytics.computeReport(state);
+    renderExpenditure(report);
+    renderTasks();
+    renderBudgetsAndGoals(report);
+  }
+
+  // ================= EVENT WIRING =================
+  function wireEvents() {
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchTab(btn.getAttribute("data-tab"));
+      });
+    });
+
+    // Global click delegation
+    document.addEventListener("click", function (e) {
+      var jumpTab = e.target.getAttribute("data-jump-tab");
+      if (jumpTab) {
+        switchTab(jumpTab);
+        return;
+      }
+
+      // Close data menu if clicking outside
+      var menu = $("data-menu");
+      if (!menu.classList.contains("hidden") && !e.target.closest(".data-menu-wrap")) {
+        menu.classList.add("hidden");
+      }
+
+      var editExpId = e.target.getAttribute("data-edit-expense");
+      if (editExpId) {
+        var exp = state.expenses.find(function (x) { return x.id === editExpId; });
+        if (exp) {
+          $("expense-id").value = exp.id;
+          $("expense-title").value = exp.title;
+          $("expense-amount").value = exp.amount;
+          $("expense-category").value = exp.category;
+          $("expense-date").value = exp.date;
+          $("expense-note").value = exp.note || "";
+          $("expense-essential").checked = exp.essential !== false;
+          $("expense-form-title").textContent = "Edit Expense";
+          $("expense-submit-btn").textContent = "Save Changes";
+          $("expense-cancel-edit").classList.remove("hidden");
+          $("expense-title").focus();
+        }
+        return;
+      }
+
+      var delExpId = e.target.getAttribute("data-del-expense");
+      if (delExpId) {
+        state.expenses = state.expenses.filter(function (x) { return x.id !== delExpId; });
+        persistAndRender();
+        showToast("Expense removed");
+        return;
+      }
+
+      var editTaskId = e.target.getAttribute("data-edit-task");
+      if (editTaskId) {
+        var tsk = state.tasks.find(function (x) { return x.id === editTaskId; });
+        if (tsk) {
+          $("task-id").value = tsk.id;
+          $("task-title").value = tsk.title;
+          $("task-course").value = tsk.course || "";
+          $("task-deadline").value = tsk.deadline;
+          $("task-hours").value = tsk.estimatedHours;
+          $("task-complexity").value = tsk.complexity || "medium";
+          $("task-notes").value = tsk.notes || "";
+          $("task-form-title").textContent = "Edit Task";
+          $("task-submit-btn").textContent = "Save Task";
+          $("task-cancel-edit").classList.remove("hidden");
+          $("task-title").focus();
+        }
+        return;
+      }
+
+      var delTaskId = e.target.getAttribute("data-del-task");
+      if (delTaskId) {
+        state.tasks = state.tasks.filter(function (x) { return x.id !== delTaskId; });
+        if (timer && timer.getState().linkedTaskId === delTaskId) {
+          timer.setLinkedTask(null);
+        }
+        persistAndRender();
+        showToast("Task deleted");
+        return;
+      }
+
+      var focusTaskId = e.target.getAttribute("data-focus-task");
+      if (focusTaskId && timer) {
+        timer.setLinkedTask(focusTaskId);
+        timer.setMode("focus");
+        renderTasks();
+        showToast("Task linked to Study Timer");
+        return;
+      }
+
+      var addGoalId = e.target.getAttribute("data-add-goal");
+      if (addGoalId) {
+        var amt = Number(e.target.getAttribute("data-amt")) || 0;
+        var goal = state.goals.find(function (g) { return g.id === addGoalId; });
+        if (goal && amt > 0) {
+          goal.saved = Number(goal.saved || 0) + amt;
+          persistAndRender();
+          showToast("Added " + S.formatMoney(amt, state.settings.currency) + " to " + goal.title);
+        }
+        return;
+      }
+
+      var delGoalId = e.target.getAttribute("data-del-goal");
+      if (delGoalId) {
+        state.goals = state.goals.filter(function (g) { return g.id !== delGoalId; });
+        persistAndRender();
+        showToast("Goal removed");
+      }
+    });
+
+    // Task completion toggle
+    $("task-list").addEventListener("change", function (e) {
+      var tid = e.target.getAttribute("data-toggle-task");
+      if (!tid) return;
+      var tsk = state.tasks.find(function (x) { return x.id === tid; });
+      if (tsk) {
+        tsk.done = !!e.target.checked;
+        persistAndRender();
+        showToast(tsk.done ? "Task completed!" : "Task marked active");
+      }
+    });
+
+    // Expense Form Submit
+    $("expense-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var editId = $("expense-id").value;
+      var entry = {
+        id: editId || S.uid("exp"),
+        title: $("expense-title").value.trim(),
+        amount: Math.max(0.01, Number($("expense-amount").value) || 0),
+        category: $("expense-category").value,
+        date: $("expense-date").value,
+        note: $("expense-note").value.trim(),
+        essential: $("expense-essential").checked
+      };
+
+      if (editId) {
+        state.expenses = state.expenses.map(function (x) { return x.id === editId ? entry : x; });
+        showToast("Expense updated");
+      } else {
+        state.expenses.push(entry);
+        showToast("Expense logged");
+      }
+      resetExpenseForm();
+      persistAndRender();
+    });
+
+    $("expense-cancel-edit").addEventListener("click", resetExpenseForm);
+
+    // Task Form Submit
+    $("task-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var editId = $("task-id").value;
+      var existing = editId ? state.tasks.find(function (x) { return x.id === editId; }) : null;
+      var entry = {
+        id: editId || S.uid("tsk"),
+        title: $("task-title").value.trim(),
+        course: $("task-course").value.trim(),
+        deadline: $("task-deadline").value,
+        estimatedHours: Math.max(0.5, Number($("task-hours").value) || 1),
+        loggedMinutes: existing ? (existing.loggedMinutes || 0) : 0,
+        complexity: $("task-complexity").value,
+        notes: $("task-notes").value.trim(),
+        done: existing ? !!existing.done : false
+      };
+
+      if (editId) {
+        state.tasks = state.tasks.map(function (x) { return x.id === editId ? entry : x; });
+        showToast("Task updated");
+      } else {
+        state.tasks.push(entry);
+        showToast("Task added to priority queue");
+      }
+      resetTaskForm();
+      persistAndRender();
+    });
+
+    $("task-cancel-edit").addEventListener("click", resetTaskForm);
+
+    // Goal Form Submit
+    $("goal-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      state.goals.push({
+        id: S.uid("gol"),
+        title: $("goal-title").value.trim(),
+        target: Math.max(1, Number($("goal-target").value) || 100),
+        saved: Math.max(0, Number($("goal-saved").value) || 0),
+        targetDate: $("goal-date").value
+      });
+      $("goal-form").reset();
+      $("goal-saved").value = 0;
+      $("goal-date").value = S.toISODate(S.addDays(new Date(), 30));
+      persistAndRender();
+      showToast("Savings goal created");
+    });
+
+    // Save Budget Caps
+    $("save-budgets-btn").addEventListener("click", function () {
+      state.budgets.overallMonthly = Math.max(0, Number($("overall-budget-input").value) || 0);
+      document.querySelectorAll("[data-cap-input]").forEach(function (inp) {
+        var cid = inp.getAttribute("data-cap-input");
+        state.budgets.categories[cid] = Math.max(0, Number(inp.value) || 0);
+      });
+      persistAndRender();
+      showToast("Monthly budget caps saved");
+    });
+
+    // Report mode switcher
+    document.querySelectorAll("[data-report-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        reportMode = btn.getAttribute("data-report-mode");
+        document.querySelectorAll("[data-report-mode]").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        renderExpenditure(Analytics.computeReport(state));
+      });
+    });
+
+    // Filters
+    $("expense-search").addEventListener("input", renderExpenseList);
+    $("expense-filter-cat").addEventListener("change", renderExpenseList);
+    $("expense-filter-range").addEventListener("change", renderExpenseList);
+    $("task-sort").addEventListener("change", renderTasks);
+    $("task-filter-status").addEventListener("change", renderTasks);
+
+    // Currency & Theme
+    $("currency-select").addEventListener("change", function (e) {
+      state.settings.currency = e.target.value;
+      persistAndRender();
+    });
+
+    $("theme-toggle").addEventListener("click", function () {
+      state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
+      persistAndRender();
+    });
+
+    // Data Menu
+    $("data-menu-btn").addEventListener("click", function (e) {
+      e.stopPropagation();
+      $("data-menu").classList.toggle("hidden");
+    });
+
+    $("load-demo-btn").addEventListener("click", function () {
+      var curSettings = state.settings;
+      state = S.createDemoState();
+      state.settings = curSettings;
+      $("data-menu").classList.add("hidden");
+      persistAndRender();
+      showToast("Sample student dataset loaded");
+    });
+
+    $("clear-data-btn").addEventListener("click", function () {
+      var curSettings = state.settings;
+      state = S.createEmptyState();
+      state.settings = curSettings;
+      $("data-menu").classList.add("hidden");
+      persistAndRender();
+      showToast("Cleared all data — fresh start ready");
+    });
+
+    $("export-json-btn").addEventListener("click", function () {
+      var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "campusflow-backup-" + S.toISODate(new Date()) + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+      $("data-menu").classList.add("hidden");
+      showToast("Backup exported");
+    });
+
+    $("import-json-input").addEventListener("change", function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = JSON.parse(String(reader.result));
+          state = S.normalizeState(parsed);
+          persistAndRender();
+          showToast("Backup imported successfully");
+        } catch (err) {
+          showToast("Invalid JSON backup file");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+      $("data-menu").classList.add("hidden");
+    });
+
+    // Global timer pill jump
+    $("global-timer-jump").addEventListener("click", function () {
+      switchTab("tasks");
+    });
+  }
+
+  function resetExpenseForm() {
+    $("expense-id").value = "";
+    $("expense-form").reset();
+    $("expense-date").value = S.toISODate(new Date());
+    $("expense-essential").checked = true;
+    $("expense-form-title").textContent = "Log Expense";
+    $("expense-submit-btn").textContent = "+ Add Expense";
+    $("expense-cancel-edit").classList.add("hidden");
+  }
+
+  function resetTaskForm() {
+    $("task-id").value = "";
+    $("task-form").reset();
+    $("task-hours").value = "2";
+    $("task-complexity").value = "medium";
+    $("task-deadline").value = S.toDateTimeLocal(S.addDays(new Date(), 2));
+    $("task-form-title").textContent = "Add Task / Assignment";
+    $("task-submit-btn").textContent = "+ Add Task";
+    $("task-cancel-edit").classList.add("hidden");
+  }
+
+  function initTimer() {
+    timer = CF.Timer.createTimer(
+      function onCompleteFocus(minutes, linkedTaskId) {
+        var today = S.toISODate(new Date());
+        if (state.focusLog.date !== today) {
+          state.focusLog = { date: today, minutes: 0, sessions: 0 };
+        }
+        state.focusLog.minutes += minutes;
+        state.focusLog.sessions += 1;
+
+        if (linkedTaskId) {
+          var tsk = state.tasks.find(function (t) { return t.id === linkedTaskId; });
+          if (tsk) {
+            tsk.loggedMinutes = (Number(tsk.loggedMinutes) || 0) + minutes;
+          }
+        }
+        persistAndRender();
+        showToast("Logged " + minutes + " mins of focus!");
+      },
+      function onTick(tInfo) {
+        $("timer-display").textContent = tInfo.formatted;
+        $("timer-phase-label").textContent = tInfo.label;
+        var ring = $("timer-ring-progress");
+        ring.style.strokeDasharray = String(tInfo.circumference);
+        ring.style.strokeDashoffset = String(tInfo.dashOffset);
+        ring.style.stroke = tInfo.color;
+        $("timer-start-btn").textContent = tInfo.running ? "Pause" : "Start";
+
+        document.title = tInfo.running
+          ? (tInfo.formatted + " · CampusFlow")
+          : "CampusFlow — Student Expenditure & Task Planner";
+        updateGlobalTimerPill();
+      }
+    );
+
+    document.querySelectorAll("[data-timer-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-timer-mode");
+        document.querySelectorAll("[data-timer-mode]").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        timer.setMode(mode);
+      });
+    });
+
+    $("timer-start-btn").addEventListener("click", function () { timer.toggle(); });
+    $("timer-reset-btn").addEventListener("click", function () { timer.reset(); });
+    $("timer-complete-btn").addEventListener("click", function () { timer.completeNow(); });
+
+    timer.init();
+  }
+
+  function init() {
+    populateCategorySelects();
+    resetExpenseForm();
+    resetTaskForm();
+    $("goal-date").value = S.toISODate(S.addDays(new Date(), 30));
+    initTimer();
+    wireEvents();
+    renderAll();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})(window);
+</script></body></html>
