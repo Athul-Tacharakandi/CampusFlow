@@ -1320,7 +1320,70 @@ input:focus, select:focus {
     overflow-x: auto;
   }
 }
-</style></head><body><div class="app-shell"><header class="topbar">
+/* Demo login gate */
+.login-screen {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+body.locked .login-screen {
+  display: flex;
+}
+
+body.locked .app-shell {
+  display: none;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.login-card .brand {
+  margin-bottom: 6px;
+}
+
+.login-card .btn {
+  width: 100%;
+  padding: 10px 14px;
+}
+
+.login-error {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.login-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+</style></head><body class="locked">
+<div id="login-screen" class="login-screen">
+<form id="login-form" class="login-card">
+<div class="brand"><div class="brand-logo">CF</div><div><h1 class="brand-title">CampusFlow</h1><p class="brand-subtitle">Sign in to continue</p></div></div>
+<div class="field"><label for="login-user">Username</label><input id="login-user" type="text" autocomplete="username" required></div>
+<div class="field"><label for="login-pass">Password</label><input id="login-pass" type="password" autocomplete="current-password" required></div>
+<p id="login-error" class="login-error hidden" role="alert">Incorrect username or password.</p>
+<button type="submit" class="btn btn-primary">Sign In</button>
+<p class="login-hint">Demo login: <strong>demo</strong> / <strong>demo123</strong></p>
+</form>
+</div>
+<div class="app-shell"><header class="topbar">
 <div class="brand"><div class="brand-logo">CF</div><div><h1 class="brand-title">CampusFlow</h1><p class="brand-subtitle">Student Budget, Reports &amp; Smart Task Planner</p></div></div>
 <nav class="tab-nav" role="tablist" aria-label="Main sections">
 <button class="tab-btn active" data-tab="expenditure" role="tab" aria-selected="true">Expenditure &amp; Reports <span id="budget-alert-badge" class="nav-badge hidden"></span></button>
@@ -3995,4 +4058,45 @@ input:focus, select:focus {
 
   document.addEventListener("DOMContentLoaded", init);
 })(window);
-</script></body></html>
+</script>
+<script>(function () {
+  "use strict";
+  // Demo login only: a screen gate, not access control.
+  var DEMO_USER = "demo";
+  var DEMO_PASS = "demo123";
+  var SESSION_KEY = "campusflow_demo_session";
+
+  var body = document.body;
+  var form = document.getElementById("login-form");
+  var userInput = document.getElementById("login-user");
+  var passInput = document.getElementById("login-pass");
+  var errorEl = document.getElementById("login-error");
+
+  var signedIn = false;
+  try {
+    signedIn = sessionStorage.getItem(SESSION_KEY) === "1";
+  } catch (e) {}
+
+  if (signedIn) {
+    body.classList.remove("locked");
+  } else {
+    userInput.focus();
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (userInput.value.trim() === DEMO_USER && passInput.value === DEMO_PASS) {
+      try {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } catch (err) {}
+      errorEl.classList.add("hidden");
+      passInput.value = "";
+      body.classList.remove("locked");
+    } else {
+      errorEl.classList.remove("hidden");
+      passInput.value = "";
+      passInput.focus();
+    }
+  });
+})();</script>
+</body></html>
